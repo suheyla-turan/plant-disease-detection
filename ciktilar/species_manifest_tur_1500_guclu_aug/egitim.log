@@ -1,0 +1,130 @@
+15:31:23 Eğitim başladı | species | manifest_tur_1500.csv | cuda | 502 adım/epoch
+15:31:51   epoch 1 adım 100/502  loss 1.3778
+15:32:01   epoch 1 adım 200/502  loss 1.1741
+15:32:11   epoch 1 adım 300/502  loss 1.0827
+15:32:22   epoch 1 adım 400/502  loss 1.0283
+15:32:32   epoch 1 adım 500/502  loss 0.9930
+15:32:56 Epoch  1 | loss 0.9923 | val acc 0.783 | val wild acc 0.762 | val wild F1 0.752 | 1.6 dk
+15:32:57   -> en iyi model kaydedildi
+15:33:08   epoch 2 adım 100/502  loss 0.8115
+15:33:18   epoch 2 adım 200/502  loss 0.8158
+15:33:28   epoch 2 adım 300/502  loss 0.8161
+15:33:39   epoch 2 adım 400/502  loss 0.8072
+15:33:49   epoch 2 adım 500/502  loss 0.8023
+15:33:56 Epoch  2 | loss 0.8022 | val acc 0.898 | val wild acc 0.801 | val wild F1 0.778 | 1.0 dk
+15:33:56   -> en iyi model kaydedildi
+15:34:07   epoch 3 adım 100/502  loss 0.7416
+15:34:17   epoch 3 adım 200/502  loss 0.7437
+15:34:28   epoch 3 adım 300/502  loss 0.7412
+15:34:38   epoch 3 adım 400/502  loss 0.7429
+15:34:48   epoch 3 adım 500/502  loss 0.7410
+15:34:55 Epoch  3 | loss 0.7410 | val acc 0.882 | val wild acc 0.818 | val wild F1 0.815 | 1.0 dk
+15:34:56   -> en iyi model kaydedildi
+15:35:07   epoch 4 adım 100/502  loss 0.7319
+15:35:17   epoch 4 adım 200/502  loss 0.7412
+15:35:27   epoch 4 adım 300/502  loss 0.7413
+15:35:38   epoch 4 adım 400/502  loss 0.7367
+15:35:48   epoch 4 adım 500/502  loss 0.7340
+15:35:55 Epoch  4 | loss 0.7338 | val acc 0.906 | val wild acc 0.861 | val wild F1 0.852 | 1.0 dk
+15:35:55   -> en iyi model kaydedildi
+15:36:06   epoch 5 adım 100/502  loss 0.7218
+15:36:17   epoch 5 adım 200/502  loss 0.7136
+15:36:27   epoch 5 adım 300/502  loss 0.7129
+15:36:37   epoch 5 adım 400/502  loss 0.7089
+15:36:48   epoch 5 adım 500/502  loss 0.7102
+15:36:55 Epoch  5 | loss 0.7107 | val acc 0.908 | val wild acc 0.838 | val wild F1 0.825 | 1.0 dk
+15:37:06   epoch 6 adım 100/502  loss 0.6860
+15:37:16   epoch 6 adım 200/502  loss 0.6896
+15:37:27   epoch 6 adım 300/502  loss 0.6909
+15:37:37   epoch 6 adım 400/502  loss 0.6871
+15:37:47   epoch 6 adım 500/502  loss 0.6884
+15:37:54 Epoch  6 | loss 0.6887 | val acc 0.941 | val wild acc 0.849 | val wild F1 0.822 | 1.0 dk
+15:38:05   epoch 7 adım 100/502  loss 0.6986
+15:38:16   epoch 7 adım 200/502  loss 0.6918
+15:38:26   epoch 7 adım 300/502  loss 0.6855
+15:38:37   epoch 7 adım 400/502  loss 0.6788
+15:38:47   epoch 7 adım 500/502  loss 0.6757
+15:38:54 Epoch  7 | loss 0.6754 | val acc 0.888 | val wild acc 0.848 | val wild F1 0.837 | 1.0 dk
+15:39:05   epoch 8 adım 100/502  loss 0.6688
+15:39:15   epoch 8 adım 200/502  loss 0.6628
+15:39:26   epoch 8 adım 300/502  loss 0.6646
+15:39:36   epoch 8 adım 400/502  loss 0.6627
+15:39:47   epoch 8 adım 500/502  loss 0.6636
+15:39:54 Epoch  8 | loss 0.6635 | val acc 0.901 | val wild acc 0.841 | val wild F1 0.825 | 1.0 dk
+15:40:05   epoch 9 adım 100/502  loss 0.6393
+15:40:15   epoch 9 adım 200/502  loss 0.6502
+15:40:25   epoch 9 adım 300/502  loss 0.6499
+15:40:36   epoch 9 adım 400/502  loss 0.6494
+15:40:46   epoch 9 adım 500/502  loss 0.6494
+15:40:53 Epoch  9 | loss 0.6492 | val acc 0.885 | val wild acc 0.853 | val wild F1 0.848 | 1.0 dk
+15:41:04   epoch 10 adım 100/502  loss 0.6363
+15:41:15   epoch 10 adım 200/502  loss 0.6320
+15:41:25   epoch 10 adım 300/502  loss 0.6306
+15:41:36   epoch 10 adım 400/502  loss 0.6337
+15:41:46   epoch 10 adım 500/502  loss 0.6315
+15:41:53 Epoch 10 | loss 0.6314 | val acc 0.876 | val wild acc 0.866 | val wild F1 0.865 | 1.0 dk
+15:41:53   -> en iyi model kaydedildi
+15:42:04   epoch 11 adım 100/502  loss 0.6431
+15:42:15   epoch 11 adım 200/502  loss 0.6367
+15:42:25   epoch 11 adım 300/502  loss 0.6293
+15:42:36   epoch 11 adım 400/502  loss 0.6262
+15:42:46   epoch 11 adım 500/502  loss 0.6258
+15:42:53 Epoch 11 | loss 0.6257 | val acc 0.912 | val wild acc 0.869 | val wild F1 0.867 | 1.0 dk
+15:42:54   -> en iyi model kaydedildi
+15:43:05   epoch 12 adım 100/502  loss 0.6139
+15:43:15   epoch 12 adım 200/502  loss 0.6146
+15:43:26   epoch 12 adım 300/502  loss 0.6110
+15:43:36   epoch 12 adım 400/502  loss 0.6102
+15:43:46   epoch 12 adım 500/502  loss 0.6090
+15:43:53 Epoch 12 | loss 0.6090 | val acc 0.944 | val wild acc 0.905 | val wild F1 0.905 | 1.0 dk
+15:43:53   -> en iyi model kaydedildi
+15:44:05   epoch 13 adım 100/502  loss 0.6097
+15:44:15   epoch 13 adım 200/502  loss 0.6026
+15:44:25   epoch 13 adım 300/502  loss 0.6010
+15:44:36   epoch 13 adım 400/502  loss 0.5988
+15:44:46   epoch 13 adım 500/502  loss 0.6000
+15:44:53 Epoch 13 | loss 0.6000 | val acc 0.926 | val wild acc 0.889 | val wild F1 0.884 | 1.0 dk
+15:45:04   epoch 14 adım 100/502  loss 0.5994
+15:45:15   epoch 14 adım 200/502  loss 0.5997
+15:45:25   epoch 14 adım 300/502  loss 0.5957
+15:45:36   epoch 14 adım 400/502  loss 0.5949
+15:45:46   epoch 14 adım 500/502  loss 0.5927
+15:45:53 Epoch 14 | loss 0.5930 | val acc 0.916 | val wild acc 0.892 | val wild F1 0.894 | 1.0 dk
+15:46:04   epoch 15 adım 100/502  loss 0.5865
+15:46:14   epoch 15 adım 200/502  loss 0.5855
+15:46:25   epoch 15 adım 300/502  loss 0.5837
+15:46:35   epoch 15 adım 400/502  loss 0.5838
+15:46:46   epoch 15 adım 500/502  loss 0.5838
+15:46:53 Epoch 15 | loss 0.5838 | val acc 0.919 | val wild acc 0.883 | val wild F1 0.881 | 1.0 dk
+15:47:04   epoch 16 adım 100/502  loss 0.5823
+15:47:14   epoch 16 adım 200/502  loss 0.5814
+15:47:25   epoch 16 adım 300/502  loss 0.5811
+15:47:35   epoch 16 adım 400/502  loss 0.5797
+15:47:46   epoch 16 adım 500/502  loss 0.5791
+15:47:52 Epoch 16 | loss 0.5792 | val acc 0.932 | val wild acc 0.897 | val wild F1 0.900 | 1.0 dk
+15:48:03   epoch 17 adım 100/502  loss 0.5765
+15:48:14   epoch 17 adım 200/502  loss 0.5737
+15:48:24   epoch 17 adım 300/502  loss 0.5735
+15:48:35   epoch 17 adım 400/502  loss 0.5731
+15:48:45   epoch 17 adım 500/502  loss 0.5727
+15:48:52 Epoch 17 | loss 0.5727 | val acc 0.924 | val wild acc 0.898 | val wild F1 0.898 | 1.0 dk
+15:49:03   epoch 18 adım 100/502  loss 0.5687
+15:49:13   epoch 18 adım 200/502  loss 0.5697
+15:49:24   epoch 18 adım 300/502  loss 0.5693
+15:49:34   epoch 18 adım 400/502  loss 0.5701
+15:49:45   epoch 18 adım 500/502  loss 0.5703
+15:49:51 Epoch 18 | loss 0.5703 | val acc 0.940 | val wild acc 0.902 | val wild F1 0.900 | 1.0 dk
+15:50:02   epoch 19 adım 100/502  loss 0.5736
+15:50:13   epoch 19 adım 200/502  loss 0.5737
+15:50:24   epoch 19 adım 300/502  loss 0.5731
+15:50:35   epoch 19 adım 400/502  loss 0.5724
+15:50:46   epoch 19 adım 500/502  loss 0.5727
+15:50:53 Epoch 19 | loss 0.5727 | val acc 0.943 | val wild acc 0.904 | val wild F1 0.902 | 1.0 dk
+15:51:04   epoch 20 adım 100/502  loss 0.5683
+15:51:15   epoch 20 adım 200/502  loss 0.5682
+15:51:26   epoch 20 adım 300/502  loss 0.5689
+15:51:36   epoch 20 adım 400/502  loss 0.5685
+15:51:47   epoch 20 adım 500/502  loss 0.5686
+15:51:54 Epoch 20 | loss 0.5685 | val acc 0.946 | val wild acc 0.908 | val wild F1 0.907 | 1.0 dk
+15:51:54   -> en iyi model kaydedildi
+15:51:54 Eğitim bitti. En iyi val wild F1: 0.9067

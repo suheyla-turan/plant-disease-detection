@@ -1,0 +1,8 @@
+TTA,val_wild_f1,val_wild_acc,val_acc
+Temel (sadece merkez kırpma),0.8913,0.8979,0.9359
+Kırpmasız tüm görsel,0.8708,0.8804,0.9344
+Daha büyük çözünürlük (291px) merkez,0.8927,0.8929,0.9126
+Merkez + yatay çevirme,0.8866,0.8917,0.9356
+Merkez + tüm görsel,0.8899,0.8991,0.9378
+Merkez + tüm görsel + çevirmeler (5 görünüm),0.8986,0.9016,0.938
+Hepsi (6 görünüm),0.9011,0.9041,0.9367

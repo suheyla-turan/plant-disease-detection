@@ -1,0 +1,34 @@
+ConvNeXt+ResNet+tür, TTA=5 gorunum
+                                precision    recall  f1-score   support
+
+       apple__cedar_apple_rust      0.895     0.919     0.907        37
+                apple__healthy      0.817     0.942     0.875        52
+                   apple__scab      0.805     0.846     0.825        39
+   bell_pepper__bacterial_spot      0.765     0.619     0.684        21
+          bell_pepper__healthy      0.821     0.842     0.831        38
+            blueberry__healthy      1.000     0.872     0.932        39
+               cherry__healthy      0.892     0.868     0.880        38
+             corn__common_rust      0.974     0.902     0.937        41
+          corn__gray_leaf_spot      0.529     0.643     0.581        14
+    corn__northern_leaf_blight      0.591     0.591     0.591        22
+              grape__black_rot      0.960     0.960     0.960        25
+                grape__healthy      0.935     0.853     0.892        34
+                peach__healthy      0.885     0.920     0.902        25
+          potato__early_blight      0.632     0.667     0.649        18
+           potato__late_blight      0.769     0.741     0.755        27
+            raspberry__healthy      0.897     1.000     0.945        26
+              soybean__healthy      0.927     0.950     0.938        40
+        squash__powdery_mildew      0.949     0.925     0.937        40
+           strawberry__healthy      0.929     1.000     0.963        26
+        tomato__bacterial_spot      0.535     0.622     0.575        37
+          tomato__early_blight      0.676     0.605     0.639        38
+               tomato__healthy      0.824     0.848     0.836        33
+           tomato__late_blight      0.643     0.750     0.692        36
+             tomato__leaf_mold      0.692     0.750     0.720        24
+          tomato__mosaic_virus      0.824     0.560     0.667        25
+    tomato__septoria_leaf_spot      0.714     0.500     0.588        30
+tomato__yellow_leaf_curl_virus      0.739     0.773     0.756        22
+
+                      accuracy                          0.811       847
+                     macro avg      0.801     0.795     0.795       847
+                  weighted avg      0.815     0.811     0.810       847

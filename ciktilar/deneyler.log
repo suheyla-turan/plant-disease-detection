@@ -1,0 +1,92 @@
+﻿16:23:35 Temel eğitimin (PID 24164) bitmesi bekleniyor
+19:19:30 BAŞLADI clahe
+11.12 14:26:05 Oturum kapanınca durmuştu (clahe 5. epoch), yeniden başlatılıyor
+11.12 14:26:07 BAŞLADI clahe
+11.12 14:52:16 Paralel görsel okumaya (bitki_veri.py, 8 işçi) geçildi; clahe baştan başlıyor
+11.12 14:52:17 BAŞLADI clahe
+11.12 14:57:47 Liste kısaltıldı: clahe, guclu_aug, res320 (hist_esitleme ve keskinlestirme çıkarıldı)
+11.12 15:20:26 ATLANDI clahe (sonucu zaten var)
+11.12 15:20:26 BAŞLADI guclu_aug
+11.12 15:30:37 BİTTİ guclu_aug (çıkış kodu 0)
+11.12 15:30:37 BAŞLADI res320
+11.12 15:31:10 guclu_aug 9. epoch'ta erken durmuştu (adil değil); erken durdurma kapatıldı (PATIENCE=20), guclu_aug ve res320 tam 20 epoch çalışacak
+11.12 15:31:11 ATLANDI clahe (sonucu zaten var)
+11.12 15:31:11 BAŞLADI guclu_aug
+11.12 15:52:01 BİTTİ guclu_aug (çıkış kodu 0)
+11.12 15:52:01 BAŞLADI res320
+11.12 16:34:08 BİTTİ res320 (çıkış kodu 0)
+11.12 16:34:08 TÜM DENEYLER BİTTİ
+11.12 16:35:35 ATLANDI clahe (sonucu zaten var)
+11.12 16:35:35 ATLANDI guclu_aug (sonucu zaten var)
+11.12 16:35:35 ATLANDI res320 (sonucu zaten var)
+11.12 16:35:35 BAŞLADI guclu_aug+res320
+11.12 17:15:42 BİTTİ guclu_aug+res320 (çıkış kodu 0)
+11.12 17:15:42 TÜM DENEYLER BİTTİ
+11.12 17:26:17 BAŞLADI hastalik guclu_aug+res320
+11.12 18:03:06 BİTTİ hastalik guclu_aug+res320 (çıkış kodu 0)
+11.12 18:03:06 HASTALIK EĞİTİMİ BİTTİ
+11.12 18:06:22 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+11.12 18:06:22 BAŞLADI hastalik guclu_aug+res320+arka_plan
+11.12 18:47:30 BİTTİ hastalik guclu_aug+res320+arka_plan (çıkış kodu 0)
+11.12 18:47:30 HASTALIK EĞİTİMİ BİTTİ
+11.12 18:48:54 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+11.12 18:48:54 ATLANDI hastalik guclu_aug+res320+arka_plan (sonucu zaten var)
+11.12 18:48:54 BAŞLADI hastalik guclu_aug+res320+e30
+11.12 18:51:34 DURDURULDU hastalik guclu_aug+res320+e30 (kullanıcı isteği)
+11.12 18:54:48 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+11.12 18:54:48 ATLANDI hastalik guclu_aug+res320+arka_plan (sonucu zaten var)
+11.12 18:54:49 BAŞLADI hastalik guclu_aug+res320+convnext
+11.12 20:07:18 BİTTİ hastalik guclu_aug+res320+convnext (çıkış kodu 0)
+11.12 20:07:18 HASTALIK EĞİTİMİ BİTTİ
+11.12 20:30:18 ATLANDI clahe (sonucu zaten var)
+11.12 20:30:18 ATLANDI guclu_aug (sonucu zaten var)
+11.12 20:30:18 ATLANDI res320 (sonucu zaten var)
+11.12 20:30:18 ATLANDI guclu_aug+res320 (sonucu zaten var)
+11.12 20:30:18 BAŞLADI hist_esitleme
+11.12 20:50:42 BİTTİ hist_esitleme (çıkış kodu 0)
+11.12 20:50:42 BAŞLADI keskinlestirme
+11.12 21:11:25 BİTTİ keskinlestirme (çıkış kodu 0)
+11.12 21:11:25 TÜM DENEYLER BİTTİ
+11.12 21:14:46 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+11.12 21:14:46 ATLANDI hastalik guclu_aug+res320+arka_plan (sonucu zaten var)
+11.12 21:14:46 ATLANDI hastalik guclu_aug+res320+convnext (sonucu zaten var)
+11.12 21:14:46 BAŞLADI hastalik guclu_aug+res320+convnext+keskinlestirme
+11.12 21:56:37 BİTTİ hastalik guclu_aug+res320+convnext+keskinlestirme (çıkış kodu 0)
+11.12 21:56:37 HASTALIK EĞİTİMİ BİTTİ
+11.12 21:58:30 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+11.12 21:58:30 ATLANDI hastalik guclu_aug+res320+arka_plan (sonucu zaten var)
+11.12 21:58:30 ATLANDI hastalik guclu_aug+res320+convnext (sonucu zaten var)
+11.12 21:58:30 ATLANDI hastalik guclu_aug+res320+convnext+keskinlestirme (sonucu zaten var)
+11.12 21:58:30 BAŞLADI hastalik guclu_aug+res320+convnext+hist_esitleme
+11.12 22:10:08 DURDURULDU hastalik guclu_aug+res320+convnext+hist_esitleme (5. epoch, iyileşme yok, kullanıcı isteği)
+13.12 14:02:42 ATLANDI clahe (sonucu zaten var)
+13.12 14:02:42 ATLANDI guclu_aug (sonucu zaten var)
+13.12 14:02:42 ATLANDI res320 (sonucu zaten var)
+13.12 14:02:42 ATLANDI guclu_aug+res320 (sonucu zaten var)
+13.12 14:02:42 ATLANDI hist_esitleme (sonucu zaten var)
+13.12 14:02:42 ATLANDI keskinlestirme (sonucu zaten var)
+13.12 14:02:42 BAŞLADI log
+13.12 14:07:28 DURDURULDU log (kullanıcı isteği: yerine guclu_aug+res320+keskinlestirme)
+13.12 14:07:32 ATLANDI clahe (sonucu zaten var)
+13.12 14:07:32 ATLANDI guclu_aug (sonucu zaten var)
+13.12 14:07:32 ATLANDI res320 (sonucu zaten var)
+13.12 14:07:32 ATLANDI guclu_aug+res320 (sonucu zaten var)
+13.12 14:07:32 ATLANDI hist_esitleme (sonucu zaten var)
+13.12 14:07:32 ATLANDI keskinlestirme (sonucu zaten var)
+13.12 14:07:32 BAŞLADI guclu_aug+res320+keskinlestirme
+13.12 14:17:28 DURDURULDU guclu_aug+res320+keskinlestirme (kullanıcı isteği: hastalık modeline odaklan)
+13.12 14:18:02 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+13.12 14:18:02 ATLANDI hastalik guclu_aug+res320+arka_plan (sonucu zaten var)
+13.12 14:18:02 ATLANDI hastalik guclu_aug+res320+convnext (sonucu zaten var)
+13.12 14:18:02 ATLANDI hastalik guclu_aug+res320+convnext+keskinlestirme (sonucu zaten var)
+13.12 14:18:02 BAŞLADI hastalik guclu_aug+res384+convnext
+13.12 14:22:15 BİTTİ hastalik guclu_aug+res384+convnext (çıkış kodu 1)
+13.12 14:22:16 HASTALIK EĞİTİMİ BİTTİ
+13.12 14:26:39 ATLANDI hastalik guclu_aug+res320 (sonucu zaten var)
+13.12 14:26:39 ATLANDI hastalik guclu_aug+res320+arka_plan (sonucu zaten var)
+13.12 14:26:39 ATLANDI hastalik guclu_aug+res320+convnext (sonucu zaten var)
+13.12 14:26:39 ATLANDI hastalik guclu_aug+res320+convnext+keskinlestirme (sonucu zaten var)
+13.12 14:26:39 BAŞLADI hastalik guclu_aug+res384+convnext
+13.12 14:43:07 DURDURULDU hastalik guclu_aug+res384+convnext (5. epoch kuralı: 320px ile berabere, ort. 0.738 vs 0.738)
+13.12 14:58:08 BAŞLADI hastalik_temiz guclu_aug+res320+convnext
+13.12 15:11:18 DURDURULDU hastalik_temiz guclu_aug+res320+convnext (5. epoch kuralı: ort. 0.735 vs 0.738)

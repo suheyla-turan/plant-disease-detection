@@ -1,0 +1,10 @@
+# Veri setinin görselleri repoda yok (bkz. README)
+PlantDoc_birlesik/train/
+PlantDoc_birlesik/val/
+PlantDoc_birlesik/test/
+*.7z*
+*.zip
+
+__pycache__/
+.ipynb_checkpoints/
+*.pyc

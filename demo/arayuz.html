@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yaprak hastalığı tespiti</title>
+<style>
+:root{--koyu:#143d26;--orta:#1e5b37;--yesil:#2f8a3e;--pas:#b8460f;--ink:#16241b;--soluk:#55645a;--cizgi:#d9e0da;--ray:#e8eee9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,p{margin:0}h1{font-size:21px;font-weight:600}h2{font-size:23px;font-weight:600;line-height:1.2}
+main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:100vh}
+.sol{background:var(--koyu);color:#fff;padding:24px 32px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100vh}
+.sol p{color:#c6dccd;font-size:15px}
+#sahne{flex:1;min-height:180px;background:#0d2b1a;border-radius:10px;display:grid;place-items:center;overflow:hidden;position:relative}
+#sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#sahne.ustunde{outline:3px dashed #a9e0b5;outline-offset:-10px}
+.dugme{display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0}
+.dugme button{flex:1 1 180px;min-height:48px;border-radius:8px;font-weight:600;background:#fff;color:var(--koyu)}
+.dugme button+button{background:var(--yesil);color:#fff}
+button:hover{filter:brightness(.94)}button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+#ornek{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#ornek button{padding:0;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#0d2b1a}
+#ornek button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+#ornek img{width:100%;height:100%;object-fit:cover;display:block}
+.sag{padding:28px 40px 24px;display:flex;flex-direction:column;gap:24px;transition:opacity .15s}
+.sag.bekle{opacity:.4}
+#ad{font-size:clamp(34px,3.6vw,52px);font-weight:650;line-height:1.05;margin-top:2px}
+#tur{font-size:20px;color:var(--soluk)}
+.ozet{display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap}
+#skor{font-size:34px;font-weight:650;color:var(--orta);line-height:1}
+#kal{flex:1 1 260px;font-size:15px;color:var(--soluk)}
+.dusuk #skor{color:var(--pas)}
+#gercek{margin-top:14px;padding:10px 14px;border-radius:8px;font-size:16px;background:#e6f3e8;color:#174a26}
+#gercek.yanlis{background:#fbe9df;color:#7d2f08}
+.satir{display:grid;grid-template-columns:170px minmax(0,1fr) 62px;gap:12px;align-items:center;padding:4px 0;font-size:16px}
+.ray{height:14px;background:var(--ray);border-radius:3px;overflow:hidden}.ray i{display:block;height:100%;background:#9db5a4}
+.satir:first-child .ray i{background:var(--yesil)}.satir:first-child{font-weight:600}
+.satir b,td,th{font-variant-numeric:tabular-nums}.satir b{text-align:right;font-weight:inherit}
+.not{font-size:15px;color:var(--soluk);margin:4px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:16px}th{font-weight:500;font-size:14px;color:var(--soluk)}
+td,th{padding:7px 6px;text-align:right;border-bottom:1px solid var(--cizgi)}td:first-child,th:first-child{text-align:left;padding-left:0}
+tbody tr:first-child{font-weight:600}td:last-child{color:var(--orta)}
+#gor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;font-size:14px;line-height:1.35}
+#gor img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+#gor span{color:var(--soluk);display:block}#gor .fark{color:var(--pas)}
+#hata{background:#fbe9df;color:#7d2f08;padding:12px 14px;border-radius:8px}
+[hidden]{display:none!important}
+footer{font-size:14px;color:var(--soluk);border-top:1px solid var(--cizgi);padding-top:12px;margin-top:auto}
+@media(max-width:1000px){main{display:block}.sol,.sag{padding:20px 16px}.sol{position:static;height:auto}#sahne{flex:none;height:340px}#ornek{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){#gor{grid-template-columns:repeat(2,minmax(0,1fr))}.satir{grid-template-columns:110px minmax(0,1fr) 56px}table{font-size:14px}td,th{padding:6px 3px}}
+</style></head><body><main>
+<section class="sol">
+  <div><h1>Yaprak hastalığı tespiti</h1><p>13 bitki türü, 28 sınıf. Fotoğrafı buraya sürükle ya da aşağıdan seç.</p></div>
+  <div id="sahne"><img id="foto" alt="İncelenen yaprak fotoğrafı" hidden></div>
+  <div class="dugme"><button id="sec">Fotoğraf seç</button><button id="yenile">Yeni örnekler getir</button></div>
+  <input id="dosya" type="file" accept="image/*" hidden>
+  <p>Test setinden rastgele saha fotoğrafları. Model bunlarla eğitilmedi.</p>
+  <div id="ornek"></div>
+</section>
+<section class="sag" id="sag" aria-live="polite">
+  <p id="hata" role="alert" hidden></p>
+  <div id="sonuc"><p id="tur">Hazırlanıyor</p><p id="ad">&nbsp;</p>
+    <div class="ozet"><span id="skor"></span><p id="kal"></p></div><p id="gercek" hidden></p></div>
+  <div><h2>1. Hangi bitki?</h2><p class="not">Tür modeli (ResNet50)</p><div id="turler"></div></div>
+  <div><h2>2. Hangi hastalık?</h2><p class="not">İki ağın ortalaması, bitki olasılığıyla çarpılır. Sonuç, toplamı %100 olacak şekilde ölçeklenir.</p>
+    <table><thead><tr><th>Aday</th><th>ConvNeXt</th><th>ResNet50</th><th>Bitki</th><th>Sonuç</th></tr></thead><tbody id="tablo"></tbody></table></div>
+  <div><h2>Aynı fotoğrafa 5 bakış (TTA)</h2><p class="not">Her görünümün tek başına verdiği cevap. Karar, beşinin ortalamasıyla verilir.</p><div id="gor"></div></div>
+  <footer><span id="sure"></span>Ders projesidir, ilaçlama kararı için kullanılmaz. Saha testinde F1 0,795.</footer>
+</section></main>
+<script>{
+const $=i=>document.getElementById(i), yuz=p=>p>0&&p<.001?'<%0,1':p>.999&&p<1?'>%99,9':'%'+(p*100).toLocaleString('tr',{maximumFractionDigits:1});
+const el=(t,m,c)=>{const e=document.createElement(t);if(m!=null)e.textContent=m;if(c)e.className=c;return e};
+const isim=o=>o.tur+', '+o.hastalik.toLocaleLowerCase('tr');
+let no=0;
+const hata=m=>{$('hata').textContent=m;$('hata').hidden=!m};
+async function tahmin(alan,deger){
+  const ben=++no,f=new FormData();f.append(alan,deger);$('sag').classList.add('bekle');hata('');
+  document.querySelectorAll('#ornek button').forEach(b=>b.setAttribute('aria-pressed',alan==='ornek'&&b.dataset.i==deger));
+  try{
+    const y=await fetch('/tahmin',{method:'POST',body:f}),o=await y.json().catch(()=>({hata:'Tahmin sırasında bir hata oluştu. Siyah penceredeki mesaja bak.'}));
+    if(ben!==no)return;
+    if(y.ok)goster(o);else hata(o.hata||'Tahmin yapılamadı.');
+  }catch{if(ben===no)hata('Programa ulaşılamıyor. baslat.bat penceresi açık mı?')}
+  if(ben===no)$('sag').classList.remove('bekle');
+}
+function goster(o){
+  const a=o.ilk3[0],k=o.kal,g=o.gercek;
+  $('foto').src=o.onizleme;$('foto').hidden=false;
+  $('tur').textContent=a.tur;$('ad').textContent=a.hastalik;$('skor').textContent=yuz(o.skor);
+  $('sonuc').classList.toggle('dusuk',o.skor<.7);
+  $('kal').textContent=(o.skor<.5?'Model kararsız. ':'')+`Model skoru. Bu skor aralığındaki ${k.n} doğrulama saha fotoğrafının %${Math.round(100*k.dogru/k.n)} kadarı doğru bilindi.`;
+  $('gercek').hidden=!g;if(g){$('gercek').className=g.dogru?'':'yanlis';$('gercek').textContent=(g.dogru?'Doğru bildi. ':'Yanlış bildi. ')+'Veri setindeki etiket: '+isim(g)}
+  $('turler').replaceChildren(...o.turler.map(t=>{const s=el('div',null,'satir'),r=el('div',null,'ray'),i=el('i');i.style.width=t.p*100+'%';r.append(i);s.append(el('span',t.ad),r,el('b',yuz(t.p)));return s}));
+  $('tablo').replaceChildren(...o.ilk3.map(x=>{const r=el('tr');r.append(el('td',isim(x)),...[x.cnx,x.res,x.t,x.son].map(p=>el('td',yuz(p))));return r}));
+  $('gor').replaceChildren(...o.gorunum.map(x=>{const d=el('div'),m=el('img');m.src=x.img;m.alt=x.ad;d.append(m,el('span',x.ad),el('div',isim(x)+' '+yuz(x.p),isim(x)===isim(a)?'':'fark'));return d}));
+  $('sure').textContent=`Tahmin ${o.sure.toLocaleString('tr',{maximumFractionDigits:2})} saniye sürdü. `;
+}
+async function ornekler(){
+  try{const l=await(await fetch('/ornekler')).json();
+    $('ornek').replaceChildren(...l.map((i,n)=>{const b=el('button'),m=el('img');b.dataset.i=i;b.setAttribute('aria-label','Örnek '+(n+1));m.src=`/foto/${i}?k`;m.alt='';b.append(m);b.onclick=()=>tahmin('ornek',i);return b}));
+    tahmin('ornek',l[0]);
+  }catch{hata('Örnekler yüklenemedi. baslat.bat penceresi açık mı?')}
+}
+const dosya=f=>f&&tahmin('dosya',f);
+$('sec').onclick=()=>$('dosya').click();$('dosya').onchange=e=>{dosya(e.target.files[0]);e.target.value=''};$('yenile').onclick=ornekler;
+addEventListener('dragover',e=>{e.preventDefault();$('sahne').classList.add('ustunde')});
+addEventListener('dragleave',e=>{if(!e.relatedTarget)$('sahne').classList.remove('ustunde')});
+addEventListener('drop',e=>{e.preventDefault();$('sahne').classList.remove('ustunde');dosya(e.dataTransfer.files[0])});
+addEventListener('paste',e=>dosya(e.clipboardData.files[0]));
+ornekler();
+}</script></body></html>

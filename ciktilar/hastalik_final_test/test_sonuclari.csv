@@ -1,0 +1,10 @@
+sistem,TTA,wild_f1,wild_acc,acc
+ResNet (tek),normal,0.7685,0.7875,0.957
+ConvNeXt (tek),normal,0.7769,0.7946,0.9587
+ConvNeXt+ResNet+tür,normal,0.7785,0.7981,0.9557
+ResNet (tek),5 gorunum,0.7804,0.7993,0.9598
+ConvNeXt (tek),5 gorunum,0.7866,0.8064,0.9602
+ConvNeXt+ResNet+tür,5 gorunum,0.7946,0.8111,0.9589
+ResNet (tek),6 gorunum,0.7788,0.7981,0.9596
+ConvNeXt (tek),6 gorunum,0.7892,0.8076,0.96
+ConvNeXt+ResNet+tür,6 gorunum,0.7935,0.8099,0.9587

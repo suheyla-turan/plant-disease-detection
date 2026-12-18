@@ -1,0 +1,486 @@
+% BLM4142 Görüntü İşleme -- Dönem Projesi Raporu (IEEE konferans biçimi)
+% Derleme: pdflatex rapor.tex (iki kez). IEEEtran.cls ve fig_* dosyaları aynı klasörde olmalıdır.
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\renewcommand{\abstractname}{Özet}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+\renewcommand{\refname}{Kaynaklar}
+
+% Teslimden önce doldurulacak alanlar kırmızı görünür.
+\newcommand{\ph}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\begin{document}
+
+\title{Bitki Hastalıkları Tespiti: Saha Görüntülerinde\\ İki Aşamalı Tür ve Hastalık Sınıflandırması}
+
+\author{\IEEEauthorblockN{Ceyda Ankara}
+\IEEEauthorblockA{\textit{Bilgisayar Mühendisliği Bölümü} \\
+\textit{Bandırma Onyedi Eylül Üniversitesi}\\
+Bandırma, Türkiye \\
+\ph{öğrenci no / e-posta}}
+\and
+\IEEEauthorblockN{Ceren Mutlu}
+\IEEEauthorblockA{\textit{Bilgisayar Mühendisliği Bölümü} \\
+\textit{Bandırma Onyedi Eylül Üniversitesi}\\
+Bandırma, Türkiye \\
+\ph{öğrenci no / e-posta}}
+\and
+\IEEEauthorblockN{Süheyla Melike Turan}
+\IEEEauthorblockA{\textit{Bilgisayar Mühendisliği Bölümü} \\
+\textit{Bandırma Onyedi Eylül Üniversitesi}\\
+Bandırma, Türkiye \\
+\ph{öğrenci no / e-posta}}
+}
+
+\maketitle
+
+\begin{abstract}
+Bu çalışmada, tek bir yaprak fotoğrafından bitki türünün (13 sınıf) ve hastalığın (28 sınıf) belirlenmesi problemi ele alınmıştır. Laboratuvar görüntülerinde yüksek başarı gösteren modeller sahada çekilmiş görüntülerde zorlandığından, saha başarımının artırılması hedeflenmiştir. Laboratuvar görüntüleri içeren PlantVillage ile saha görüntüleri içeren PlantDoc ve PlantWild veri kümeleri birleştirilmiş, sınıf dengesizliği alt örnekleme ve ağırlıklı örnekleme ile azaltılmıştır. Önceden eğitilmiş ResNet50 ve ConvNeXt-Tiny ağları ince ayarla eğitilmiş; histogram eşitleme, kontrastı sınırlı uyarlamalı histogram eşitleme, keskinleştirme ve arka plan değiştirme yöntemleri güçlü veri artırımı, yüksek giriş çözünürlüğü, model birleştirme ve test zamanı artırımı ile karşılaştırılmıştır. Hastalık kararı, iki hastalık modelinin ortalama olasılığı tür modelinin olasılığıyla çarpılarak verilmiştir. Başarım, saha görüntülerinde makro F1 skoru ve doğruluk ile ölçülmüştür. Denenen klasik görüntü işleme yöntemlerinin hiçbiri anlamlı kazanç sağlamamıştır. Saha test görüntülerinde makro F1, güçlü artırım, 320 piksel giriş ve test zamanı artırımıyla türde 0,874'ten 0,917'ye; ConvNeXt-Tiny, model birleştirme ve test zamanı artırımıyla hastalıkta 0,769'dan 0,795'e yükselmiştir. Kalan hastalık hatalarının \%62'sinde bitki doğru bulunmuş, aynı bitkinin hastalıkları karıştırılmıştır. Bu hataların azaltılması için daha fazla ve etiketi doğrulanmış saha görüntüsü gerektiği değerlendirilmiştir.
+\end{abstract}
+
+\begin{IEEEkeywords}
+görüntü işleme, bitki hastalığı tespiti, evrişimli sinir ağları, veri artırımı, model birleştirme.
+\end{IEEEkeywords}
+
+\section{Giriş}
+Bitki hastalıkları, tarımsal üretimde verim ve kalite kaybının önemli nedenlerindendir. Hastalığın erken ve doğru teşhisi ilaçlama ve karantina kararlarını doğrudan etkilediği hâlde, uzman değerlendirmesine her zaman ve her yerde erişilememektedir. Bir yaprak fotoğrafından türün ve hastalığın otomatik olarak belirlenmesi, bu açığı azaltabilecek düşük maliyetli bir çözümdür.
+
+Derin evrişimli ağlarla laboratuvar görüntülerinde çok yüksek doğruluklar elde edilmiştir \cite{mohanty2016}. Bu görüntülerde tek bir yaprak, düz bir zemin üzerinde ve düzgün ışıkta durmaktadır. Sahada çekilen görüntülerde ise karmaşık arka plan, farklı bakış açıları ve değişken aydınlatma nedeniyle başarımın belirgin biçimde düştüğü bildirilmiştir \cite{singh2020plantdoc,wei2024plantwild}. Aynı fark bu çalışmada da gözlenmiştir: ilk hastalık modeli laboratuvar test görüntülerinde 0,995, saha test görüntülerinde 0,787 doğruluk vermiştir. İki görüntü türü Şekil~\ref{fig:labsaha}'de karşılaştırılmıştır. Bu nedenle çalışmanın hedefi, laboratuvar başarımı değil saha başarımı olarak belirlenmiştir.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_lab_saha.jpg}
+\caption{Veri kümesindeki 13 bitki türünden örnekler. Üst sıra: laboratuvar görüntüleri (PlantVillage). Alt sıra: aynı türlerin saha görüntüleri (PlantDoc ve PlantWild).}
+\label{fig:labsaha}
+\end{figure*}
+
+Çalışma, Görüntü İşleme dersinde ele alınan histogram eşitleme, kontrast iyileştirme, uzamsal süzgeçleme, renk uzayında eşikleme ve morfolojik işlemlerin \cite{szeliski2022,gonzalez2018} derin öğrenme tabanlı bir sınıflandırma hattına katkısını nicel olarak sınamaktadır. Çalışmanın katkıları şunlardır:
+\begin{itemize}
+\item Bir laboratuvar ve iki saha veri kümesi birleştirilmiş, başarımı saha görüntülerinde ölçen bir deney düzeni kurulmuştur.
+\item Klasik görüntü işleme yöntemleri ile veri artırımı, çözünürlük ve model birleştirme aynı ölçütle karşılaştırılmıştır.
+\item Hastalık olasılıklarının tür olasılığıyla ağırlıklandırıldığı iki aşamalı bir sistem kurulmuş ve sınanmıştır.
+\item Kalan hatalar ve veri kalitesi incelenmiş, sistemin denenebilmesi için yerel bir kullanıcı arayüzü hazırlanmıştır.
+\end{itemize}
+
+Raporun geri kalanı şöyle düzenlenmiştir: Bölüm~\ref{sec:yontem} veri kümesini, yöntemi ve kullanıcı arayüzünü, Bölüm~\ref{sec:deney} deneyleri ve bulguları, Bölüm~\ref{sec:sonuc} ise sonuçları sunmaktadır.
+
+\section{Yöntem}\label{sec:yontem}
+
+\subsection{Veri Kümesi}
+Üç açık veri kümesi birleştirilmiştir. PlantVillage \cite{hughes2015plantvillage}, düz zemin üzerinde çekilmiş 50.000'den fazla etiketli yaprak görüntüsü içermektedir. PlantDoc \cite{singh2020plantdoc}, internetten toplanıp elle etiketlenmiş 2.598 görüntüden oluşmaktadır. PlantWild \cite{wei2024plantwild} ise internetten derlenmiş, 89 sınıfa ait 18.542 saha görüntüsü içermektedir. Bu raporda \emph{lab} terimi PlantVillage, \emph{wild} terimi PlantDoc ve PlantWild görüntüleri için kullanılmıştır.
+
+Sınıf listesi olarak PlantDoc'un sınıfları esas alınmıştır. Üç kümede farklı yazılan klasör adları tek bir ``tür, hastalık'' adına eşlenmiş (örneğin ``Corn rust leaf'', ``Corn\_(maize)\_\_\_Common\_rust\_'' ve ``corn rust'' adları ``mısır, yaygın pas'' sınıfında birleştirilmiş), bu listede karşılığı olmayan sınıflar kullanılmamıştır. Elde edilen 13 tür ve 28 sınıf (18 hastalık, 10 sağlıklı) Tablo~\ref{tab:siniflar}'de verilmiştir.
+
+\begin{table}[!t]
+\caption{Türler ve Hastalık Sınıfları}
+\label{tab:siniflar}
+\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.68\columnwidth}@{}}
+\toprule
+\textbf{Tür} & \textbf{Sınıflar}\\
+\midrule
+Elma & Sedir elma pası, karaleke, sağlıklı\\
+Biber & Bakteriyel leke, sağlıklı\\
+Mısır & Yaygın pas, gri yaprak lekesi, kuzey yaprak yanıklığı\\
+Üzüm & Siyah çürüklük, sağlıklı\\
+Patates & Erken yanıklık, geç yanıklık\\
+Kabak & Külleme\\
+Domates & Bakteriyel leke, erken yanıklık, geç yanıklık, yaprak küfü, septoria yaprak lekesi, kırmızı örümcek, mozaik virüsü, sarı yaprak kıvırcıklığı, sağlıklı\\
+Diğer altı tür & Yaban mersini, kiraz, şeftali, ahududu, soya, çilek: yalnızca sağlıklı\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Birleştirme sırasında aynı görüntünün farklı etiketlerle yer aldığı 444 kayıt atılmış, aynı etiketli 289 tekrarın birer kopyası bırakılmış ve test görüntülerinin kopyası olan 228 eğitim ve doğrulama görüntüsü çıkarılmıştır. Test kopyaları algısal özet (pHash) ile bulunmuştur. PlantDoc'un özgün test bölümü test için korunmuş, PlantVillage ve PlantWild görüntüleri \%80 eğitim, \%10 doğrulama ve \%10 test olarak bölünmüştür.
+
+PlantVillage görüntüleri $256\times256$ pikseldir. Wild görüntülerin boyutları değişkendir; uzun kenarı 512 pikseli aşanlar 512 piksele küçültülmüştür. Bu işlemden sonra kısa kenarın ortancası PlantDoc'ta 381, PlantWild'da 342 pikseldir.
+
+Eğitim bölümü dengesizdir: domateste 15.277, şeftalide 501 eğitim görüntüsü bulunmaktadır. Bu dengesizlik iki adımda azaltılmıştır. Önce eğitim bölümüne üst sınır konmuş; tür modeli için tür başına en çok 1.500, hastalık modeli için sınıf başına en çok 500 görüntü, wild görüntülere öncelik verilerek seçilmiştir. Ardından ağırlıklı örnekleme kullanılmış, $i$. görüntünün seçilme ağırlığı
+\begin{equation}
+w_i = \frac{1}{n_{y_i}}
+\label{eq:agirlik}
+\end{equation}
+olarak tanımlanmıştır. Burada $n_{y_i}$, görüntünün sınıfındaki eğitim görüntüsü sayısıdır. Doğrulama ve test bölümleri dengelenmemiştir. Görüntü sayıları Tablo~\ref{tab:bolumler}'de verilmiştir.
+
+\begin{table}[!t]
+\caption{Bölümlere Göre Görüntü Sayıları}
+\label{tab:bolumler}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Bölüm} & \textbf{Lab} & \textbf{Wild} & \textbf{Toplam}\\
+\midrule
+Eğitim, tüm veri & 30.645 & 6.754 & 37.399\\
+Eğitim, tür modeli & 9.857 & 6.203 & 16.060\\
+Eğitim, hastalık modeli & 7.221 & 6.754 & 13.975\\
+Doğrulama & 3.843 & 803 & 4.646\\
+Test & 3.828 & 847 & 4.675\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Önerilen Yöntem}
+Sistemin akışı Şekil~\ref{fig:akis}'de gösterilmiştir. Test zamanı artırımı (TTA) ile yaprak görüntüsünün beş görünümü üretilmekte ve üç modelin her birine verilmektedir. Her modelin olasılıkları görünümler üzerinden ortalanmakta, ardından birleştirilerek hastalık kararı verilmektedir.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3.4mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, text width=22mm},
+  wbox/.style={box, text width=62mm},
+  arr/.style={-{Latex[length=1.6mm]}, thick}]
+\node[wbox] (in) {Yaprak görüntüsü\\ 5 görünüm (TTA), $320\times320$ piksel};
+\node[box, below=7mm of in] (cnx) {ConvNeXt-Tiny\\ 28 hastalık};
+\node[box, left=3mm of cnx] (rn) {ResNet50\\ 28 hastalık};
+\node[box, right=3mm of cnx] (tur) {ResNet50\\ 13 tür};
+\node[box, text width=40mm, below=8mm of $(rn)!0.5!(cnx)$] (pd) {Hastalık olasılıklarının\\ ortalaması, $p_D(d\mid x)$};
+\node[box] (ps) at (tur|-pd) {Tür olasılığı\\ $p_S(s\mid x)$};
+\node[wbox] (mul) at ($(cnx|-pd)+(0,-14mm)$) {$\hat d=\arg\max_d\; p_D(d\mid x)\,p_S(\sigma(d)\mid x)$};
+\draw[arr] (in.south)--(cnx.north);
+\draw[arr] (in.south)--++(0,-3mm)-|(rn.north);
+\draw[arr] (in.south)--++(0,-3mm)-|(tur.north);
+\draw[arr] (rn.south)--(rn.south|-pd.north);
+\draw[arr] (cnx.south)--(cnx.south|-pd.north);
+\draw[arr] (tur.south)--(ps.north);
+\draw[arr] (pd.south)--(pd.south|-mul.north);
+\draw[arr] (ps.south)--(ps.south|-mul.north);
+\end{tikzpicture}
+\caption{İki aşamalı hastalık sisteminin akış şeması. Üç eğitilmiş model birlikte kullanılmaktadır.}
+\label{fig:akis}
+\end{figure}
+
+\subsubsection{Ağlar ve eğitim kaybı}
+Tür modeli için ImageNet \cite{deng2009imagenet} üzerinde önceden eğitilmiş ResNet50 \cite{he2016resnet} kullanılmıştır. Hastalık için ResNet50'ye ek olarak ConvNeXt-Tiny \cite{liu2022convnext} eğitilmiştir. İkinci bir mimarinin seçilme gerekçesi, farklı yapıdaki ağların farklı hatalar yapmasının ve birleştirildiklerinde birbirini tamamlamasının beklenmesidir. Etiket gürültüsüne ve aşırı güvenli tahminlere karşı, etiket yumuşatmalı \cite{szegedy2016inception} çapraz entropi kaybı kullanılmıştır. $K$ sınıflı problemde hedef dağılım
+\begin{equation}
+q_k = (1-\varepsilon)\,\delta_{k,y} + \frac{\varepsilon}{K}, \qquad \varepsilon = 0{,}1
+\label{eq:yumusatma}
+\end{equation}
+biçimindedir. Burada $y$ doğru sınıftır; $\delta_{k,y}$, $k=y$ ise 1, değilse 0 değerini alır.
+
+\subsubsection{Klasik ön işleme yöntemleri}
+Bu yöntemler hem eğitim hem çıkarım görüntülerine uygulanmıştır; etkileri Şekil~\ref{fig:filtre}'te görülmektedir.
+\begin{itemize}
+\item \textit{Histogram eşitleme} \cite{gonzalez2018}: Görüntü YCbCr uzayına çevrilmiş, yalnızca parlaklık (Y) kanalı eşitlenmiştir. Böylece renk kanalları korunmuştur.
+\item \textit{CLAHE} \cite{zuiderveld1994clahe}: Kontrastı sınırlı uyarlamalı histogram eşitleme, LAB uzayının L kanalına kırpma sınırı 2,0 ve $8\times8$ bölge ile uygulanmıştır. Gerçeklemede OpenCV \cite{bradski2000opencv} kullanılmıştır.
+\item \textit{Keskinleştirme}: Bulanık maskeleme (unsharp mask) yarıçap 2, miktar \%100 ve eşik 2 ile uygulanmıştır:
+\begin{equation}
+I_s = I + \alpha\,(I - G_\sigma * I), \qquad \alpha = 1
+\label{eq:keskin}
+\end{equation}
+Burada $G_\sigma * I$, görüntünün Gauss süzgeciyle bulanıklaştırılmış hâlidir. Farkı eşiğin altında kalan pikseller değiştirilmemiştir.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_filtre.jpg}
+\caption{Klasik ön işleme yöntemlerinin etkisi. Soldan sağa: özgün görüntü, histogram eşitleme, CLAHE, keskinleştirme. Üst sıra wild, alt sıra lab görüntüsüdür.}
+\label{fig:filtre}
+\end{figure}
+
+\subsubsection{Arka plan değiştirme}
+Lab görüntülerinin saha görüntülerine benzetilmesi amaçlanmıştır. Yaprak, HSV uzayında doygunluk kanalı eşiklenerek (eşik 45) ayrılmış, $9\times9$ yapısal elemanla morfolojik kapama uygulanmış, en büyük bağlı bileşen seçilmiş ve içindeki boşluklar doldurulmuştur. Yaprak, Gauss süzgeciyle bulanıklaştırılmış ($\sigma$: 2 ile 5 arası) bir saha görüntüsünün üzerine yerleştirilmiştir. İşlem, eğitimdeki lab görüntülerine \%50 olasılıkla uygulanmıştır. Maskenin her yaprakta temiz çıkmadığı Şekil~\ref{fig:arkaplan}'te görülmektedir.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.86\columnwidth]{fig_arkaplan.jpg}
+\caption{Arka plan değiştirme. Soldan sağa: özgün lab görüntüsü, bulunan maske, yeni arka plan. Alt sırada parlak yaprağın bir bölümü maske dışında kalmıştır.}
+\label{fig:arkaplan}
+\end{figure}
+
+\subsubsection{Veri artırımı ve çözünürlük}
+Temel artırım; görüntü alanının \%60--100'ünü alan rastgele kırpma, yatay ve dikey çevirme, $\pm20^\circ$ döndürme ve renk oynatmadan oluşmaktadır. Güçlü artırımda döndürme ve renk oynatmanın yerine TrivialAugmentWide \cite{muller2021trivialaugment} konmuş, buna 0,25 olasılıkla rastgele bölge silme (Random Erasing) \cite{zhong2020randomerasing} eklenmiştir. Giriş boyutu olarak 224 ve 320 piksel karşılaştırılmıştır; yüksek çözünürlüğün gerekçesi, küçük lekelerin ölçekleme sırasında kaybolmamasıdır.
+
+\subsubsection{Test zamanı artırımı}
+Aynı görüntünün $V$ farklı görünümü modele verilmiş ve olasılıklar ortalanmıştır:
+\begin{equation}
+\bar p(\cdot\mid x) = \frac{1}{V}\sum_{v=1}^{V} p\bigl(\cdot \mid T_v(x)\bigr)
+\label{eq:tta}
+\end{equation}
+Beş görünüm; merkez kırpma, bunun yatay ve dikey çevrilmişi, kırpılmamış tam görüntü ve bunun yatay çevrilmişidir. Altı görünümlü sürümde bunlara daha büyük boyutlu merkez kırpma eklenmiştir. Doğrulama bölümünde tek başına tür tahmini için $V=6$, hastalık sistemi için $V=5$ seçilmiştir. Hastalık sisteminin içindeki tür olasılığı da iki hastalık modeli gibi $V=5$ ile hesaplanmıştır; $V=6$ yalnızca tür modelinin tek başına ölçüldüğü sonuçlarda kullanılmıştır.
+
+\subsubsection{Model birleştirme}
+İki hastalık modelinin TTA uygulanmış olasılıkları ortalanmıştır:
+\begin{equation}
+p_D(d\mid x) = \tfrac{1}{2}\bigl(p_{\mathrm{CNX}}(d\mid x) + p_{\mathrm{RN}}(d\mid x)\bigr)
+\label{eq:ortalama}
+\end{equation}
+Her hastalığın olasılığı, tür modelinin o hastalığın bitkisine verdiği olasılıkla çarpılmış ve karar
+\begin{equation}
+\hat d = \arg\max_{d}\; p_D(d\mid x)\; p_S\bigl(\sigma(d)\mid x\bigr)
+\label{eq:karar}
+\end{equation}
+ile verilmiştir. Burada $p_S$ tür modelinin olasılığı, $\sigma(d)$ ise $d$ hastalığının ait olduğu türdür. Gerekçe, hastalık modelinin bitkiyi de yanlış bildiği hataların, tür ayrımında daha başarılı olan ayrı bir modelle azaltılmasıdır.
+
+\subsection{Kullanıcı Arayüzü}
+Final hastalık sistemi, Flask ile yazılmış yerel bir web arayüzüne bağlanmıştır. Program bir başlatma dosyasıyla açılmakta, üç modeli belleğe yüklemekte ve arayüzü tarayıcıda göstermektedir. Tahminler aynı bilgisayarda hesaplanmakta, yüklenen fotoğraf dışarı gönderilmemekte ve kaydedilmemektedir.
+
+Kullanıcı kendi fotoğrafını yükleyebilmekte veya test bölümünden rastgele gelen saha görüntülerinden birini seçebilmektedir. Şekil~\ref{fig:arayuz}'te görüldüğü gibi arayüz; bitkiyi, hastalığı, model skorunu ve en olası üç hastalık için iki ağın ayrı ayrı skorlarını göstermektedir. Ekranın devamında beş TTA görünümünün sonuçları yer almaktadır.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_arayuz.jpg}
+\caption{Kullanıcı arayüzü ve test bölümünden bir örnek (domates, yaprak küfü). Sol: incelenen görüntü. Sağ: sonuç, tür olasılıkları ve hastalık adayları.}
+\label{fig:arayuz}
+\end{figure*}
+
+\section{Deneyler ve Bulgular}\label{sec:deney}
+
+\subsection{Deney Düzeni}
+Modeller PyTorch \cite{paszke2019pytorch} ile eğitilmiştir. Eğitim ayarları ve deney ortamı Tablo~\ref{tab:ayarlar}'te özetlenmiştir. Kaynak kod istek üzerine paylaşılır.
+
+\begin{table}[!t]
+\caption{Eğitim Ayarları ve Deney Ortamı}
+\label{tab:ayarlar}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.68\columnwidth}@{}}
+\toprule
+\textbf{Ayar} & \textbf{Değer}\\
+\midrule
+Ön eğitim & ResNet50: IMAGENET1K\_V2, ConvNeXt-Tiny: IMAGENET1K\_V1\\
+Eniyileme & AdamW \cite{loshchilov2019adamw}\\
+ResNet50 & Öğrenme oranı $3\cdot10^{-4}$, ağırlık sönümü $10^{-4}$\\
+ConvNeXt-Tiny & Öğrenme oranı $10^{-4}$, ağırlık sönümü 0,05\\
+Öğrenme planı & Kosinüs azaltma \cite{loshchilov2017sgdr}, 20 epok\\
+Yığın boyutu & 32\\
+Hassasiyet & Karma hassasiyet \cite{micikevicius2018mixed}\\
+Tohum değeri & 42\\
+GPU & NVIDIA GeForce RTX 4060 Laptop, 8 GB\\
+İşlemci, bellek & Intel Core i7-13620H, 16 GB\\
+İşletim sistemi & Windows 11 Pro\\
+Yazılım & Python 3.12.9, PyTorch 2.14.1, torchvision 0.29.1, CUDA 12.6, OpenCV 4.9.0, scikit-learn 1.6.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Her epok sonunda wild doğrulama görüntülerinde makro F1 ölçülmüş ve en iyi epoğun modeli saklanmıştır. Deneyler yalnızca bu ölçütle karşılaştırılmış, 0,01'den küçük farklar kazanç sayılmamıştır; bu değer istatistiksel bir sınama değil, pratik bir eşiktir. Klasik ön işleme yöntemleri önce tür modelinde 224 pikselde sınanmıştır. Hastalık deneylerinin tümünde, tür modelinde seçilen güçlü artırım ve 320 piksel kullanılmıştır.
+
+Test bölümü hiçbir model veya TTA seçiminde kullanılmamış; temel tür modelinin, final tür modelinin ve final hastalık sisteminin ölçümünde açılmıştır. Test sonuçlarında verilen ara satırlar, bu sistemlerin parçası olan modellere aittir. Hastalık modelinde keskinleştirme deneyi test ölçümünden sonra, yalnızca doğrulama bölümünde yapılmıştır.
+
+\subsection{Değerlendirme Ölçütleri}
+Her $c$ sınıfı için doğru pozitif ($TP_c$), yanlış pozitif ($FP_c$) ve yanlış negatif ($FN_c$) sayılarından kesinlik ve duyarlılık
+\begin{equation}
+P_c = \frac{TP_c}{TP_c + FP_c}, \qquad R_c = \frac{TP_c}{TP_c + FN_c}
+\label{eq:pr}
+\end{equation}
+olarak hesaplanmıştır. $\mathcal{C}$ sınıf kümesi üzerinde makro F1
+\begin{equation}
+\mathrm{F1}_{\mathrm{makro}} = \frac{1}{|\mathcal{C}|}\sum_{c\in \mathcal{C}} \frac{2\,P_c R_c}{P_c + R_c}
+\label{eq:f1}
+\end{equation}
+ile, doğruluk ise doğru sınıflandırılan görüntülerin tüm görüntülere oranı olarak tanımlanmıştır.
+
+Asıl ölçüt, wild görüntülerdeki makro F1'dir. Bunun iki gerekçesi vardır. Birincisi, makro F1 az örnekli sınıflara da çok örnekli sınıflar kadar ağırlık vermektedir. İkincisi, test görüntülerinin \%82'si lab görüntüsüdür ve bunlar toplam doğruluğu yükseltmektedir: final hastalık sisteminde toplam doğruluk 0,959 iken wild doğruluğu 0,811'dir. Domates kırmızı örümcek sınıfının doğrulama ve test bölümlerinde wild görüntüsü bulunmadığından, hastalıkta wild makro F1 27 sınıf üzerinden hesaplanmıştır.
+
+\subsection{Sonuçlar}
+
+\subsubsection{Tür modeli deneyleri}
+Doğrulama sonuçları Şekil~\ref{fig:tur}'da verilmiştir. Klasik ön işleme yöntemlerinden hiçbiri 0,01'lik kazanç eşiğini aşamamıştır; en iyi sonuç, keskinleştirmeyle elde edilen 0,004 farktır. Güçlü artırım 0,016, 320 piksel giriş 0,014 kazandırmıştır. İkisinin birlikte kullanılmasıyla makro F1 0,891'den 0,921'e çıkmış ve bu ayar final tür modeli olarak seçilmiştir.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_tur.pdf}
+\caption{Tür modeli deneylerinin doğrulama sonuçları (ResNet50, 20 epok). Gri: temel model, bej: klasik ön işleme, yeşil: artırım ve çözünürlük, koyu yeşil: seçilen model. Yatay eksen 0,85'ten başlamaktadır.}
+\label{fig:tur}
+\end{figure}
+
+\subsubsection{Hastalık modeli deneyleri}
+Doğrulama sonuçları Şekil~\ref{fig:hastalik}'de verilmiştir. Arka plan değiştirme kazanç sağlamamıştır (0,781'den 0,777'ye). ConvNeXt-Tiny tek başına 0,011 kazandırmış, buna keskinleştirme eklenmesi yalnızca 0,002 fark yaratmıştır (0,7916'dan 0,7934'e). Asıl artış birleştirmeden gelmiştir: iki ağın ortalaması 0,805, bunun tür olasılığıyla çarpımı 0,820, TTA eklenmiş hâli 0,822 makro F1 vermiştir.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_hastalik.pdf}
+\caption{Hastalık modeli deneylerinin doğrulama sonuçları (güçlü artırım, 320 piksel). Gri: ilk model, bej: görüntü işleme denemeleri, yeşil: mimari ve birleştirme, koyu yeşil: seçilen sistem. Yatay eksen 0,75'ten başlamaktadır.}
+\label{fig:hastalik}
+\end{figure}
+
+\subsubsection{Görüntü işleme yöntemlerinin özeti}
+Görüntü işleme adımlarının doğrulama farkları Tablo~\ref{tab:yontemler}'te toplanmıştır. Farklar, yöntemin eklendiği modele göredir.
+
+\begin{table}[!t]
+\caption{Görüntü İşleme Adımlarının Doğrulama Wild Makro F1 Farkları}
+\label{tab:yontemler}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Yöntem} & \textbf{Tür} & \textbf{Hastalık} & \textbf{Karar}\\
+\midrule
+Histogram eşitleme & $-0{,}010$ & -- & Kullanılmadı\\
+CLAHE & $-0{,}005$ & -- & Kullanılmadı\\
+Keskinleştirme & $+0{,}004$ & $+0{,}002$ & Kullanılmadı\\
+Arka plan değiştirme & -- & $-0{,}004$ & Kullanılmadı\\
+Güçlü artırım & $+0{,}016$ & * & Kullanıldı\\
+320 piksel giriş & $+0{,}014$ & * & Kullanıldı\\
+Güçlü artırım + 320 piksel & $+0{,}030$ & * & Kullanıldı\\
+TTA & $+0{,}006$ & $+0{,}002$ & Kullanıldı\\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize --: sonuç yok. *: tüm hastalık deneylerinde kullanıldı, ayrıca ölçülmedi.}
+\end{tabular}
+\end{table}
+
+TTA'nın doğrulama farkı eşiğin altındadır. Yeniden eğitim gerektirmediği için yine de kullanılmıştır; testteki katkısı türde 0,009, hastalık sisteminde 0,016'dır.
+
+\subsubsection{Test sonuçları}
+Test sonuçları Tablo~\ref{tab:test}'te verilmiştir. Final tür modeli temel modele göre 0,043 artışla 0,917, final hastalık sistemi ilk modele göre 0,026 artışla 0,795 makro F1 değerine ulaşmıştır. Hastalıkta ConvNeXt-Tiny'ye geçiş, TTA ve birleştirme birbirine yakın katkılar sağlamıştır (sırasıyla 0,008, 0,010 ve 0,008). Hastalıkta lab doğruluğu ilk modelde de 0,995 olduğundan, iyileşme yalnızca wild görüntülerde görülmektedir.
+
+\begin{table}[!t]
+\caption{Test Bölümü Sonuçları}
+\label{tab:test}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \textbf{Wild} & \textbf{Wild} & \textbf{Lab} & \textbf{Toplam}\\
+\textbf{Sistem} & \textbf{makro F1} & \textbf{doğr.} & \textbf{doğr.} & \textbf{doğr.}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Tür}}\\
+Temel ResNet50 & 0,874 & 0,885 & 0,934 & 0,925\\
+Güçlü artırım + 320 piksel & 0,908 & 0,911 & 0,935 & 0,931\\
+\textbf{+ TTA (final)} & \textbf{0,917} & \textbf{0,922} & \textbf{0,944} & \textbf{0,940}\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Hastalık}}\\
+ResNet50 & 0,769 & 0,787 & 0,995 & 0,957\\
+ConvNeXt-Tiny & 0,777 & 0,795 & 0,995 & 0,959\\
+ConvNeXt-Tiny + TTA & 0,787 & 0,806 & 0,994 & 0,960\\
+\textbf{İki ağ $\times$ tür + TTA (final)} & \textbf{0,795} & \textbf{0,811} & \textbf{0,992} & \textbf{0,959}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Sınıf bazlı sonuçlar}
+Seçilen sınıfların F1 değerleri Tablo~\ref{tab:sinif}'da verilmiştir. Türde en büyük artış kiraz ve biberde görülmüş, patates 0,839'dan 0,809'a gerilemiştir. Hastalıkta en düşük değerler, belirtileri birbirine benzeyen domates ve mısır yaprak lekelerindedir. Final sistem her sınıfta iyileşme sağlamamıştır; tablodaki septoria, çilek ve ahududu sınıflarında küçük düşüşler vardır.
+
+\begin{table}[!t]
+\caption{Seçilen Sınıfların Wild Test F1 Değerleri}
+\label{tab:sinif}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Sınıf} & \textbf{Görüntü} & \textbf{İlk model} & \textbf{Final}\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Tür: en çok artan iki tür ve en düşük iki tür}}\\
+Kiraz & 38 & 0,738 & 0,895\\
+Biber & 59 & 0,754 & 0,867\\
+Şeftali & 25 & 0,830 & 0,857\\
+Patates & 45 & 0,839 & 0,809\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Hastalık: en düşük dört sınıf}}\\
+Domates bakteriyel leke & 37 & 0,564 & 0,575\\
+Mısır gri yaprak lekesi & 14 & 0,500 & 0,581\\
+Domates septoria yaprak lekesi & 30 & 0,596 & 0,588\\
+Mısır kuzey yaprak yanıklığı & 22 & 0,565 & 0,591\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Hastalık: en yüksek dört sınıf}}\\
+Çilek, sağlıklı & 26 & 0,981 & 0,963\\
+Üzüm siyah çürüklük & 25 & 0,902 & 0,960\\
+Ahududu, sağlıklı & 26 & 0,963 & 0,945\\
+Soya, sağlıklı & 40 & 0,911 & 0,938\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Hata dağılımı}
+Final hastalık sistemi 847 wild test görüntüsünün 160'ında yanılmıştır. Bu hataların 99'unda (\%62) bitki doğru, hastalık yanlıştır; 61'inde bitki de yanlıştır. İlk hastalık modelinin doğrulama bölümünde en sık karıştırdığı çiftlerden beşi Tablo~\ref{tab:ciftler}'de verilmiştir.
+
+\begin{table}[!t]
+\caption{Sık Karışan Hastalık Çiftleri (Wild Doğrulama, ResNet50, Toplam 171 Hata)}
+\label{tab:ciftler}
+\centering\footnotesize
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Çift (iki yönün toplamı)} & \textbf{Hata}\\
+\midrule
+Mısır: gri yaprak lekesi, kuzey yaprak yanıklığı & 14\\
+Patates: erken yanıklık, geç yanıklık & 12\\
+Domates: sarı yaprak kıvırcıklığı, mozaik virüsü & 12\\
+Domates: bakteriyel leke, septoria yaprak lekesi & 7\\
+Geç yanıklık: patates, domates & 7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Skorun güvenilirliği}
+Arayüzde gösterilen model skorunun ne ölçüde güvenilir olduğu doğrulama bölümünde incelenmiş ve Tablo~\ref{tab:guven}'deki sonuçlar elde edilmiştir. Skor 0,9 ve üzerindeyken doğruluk 0,940 iken, 0,5'in altında 0,347'ye düşmektedir. Bu nedenle arayüzde skorun yanında ilgili aralığın doğruluğu da gösterilmektedir.
+
+\begin{table}[!t]
+\caption{Model Skoruna Göre Doğruluk (Wild Doğrulama, Final Hastalık Sistemi)}
+\label{tab:guven}
+\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Skor aralığı} & \textbf{Görüntü} & \textbf{Doğru} & \textbf{Doğruluk}\\
+\midrule
+0,5'ten küçük & 49 & 17 & 0,347\\
+0,5--0,7 & 88 & 52 & 0,591\\
+0,7--0,9 & 151 & 111 & 0,735\\
+0,9 ve üzeri & 515 & 484 & 0,940\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tartışma ve Kısıtlamalar}
+
+\subsubsection{Yöntemlerin karşılaştırılması}
+Görüntüyü düzelten klasik ön işleme yöntemleri kazanç getirmemiş, modeli çeşitliliğe alıştıran ve ayrıntıyı koruyan yöntemler getirmiştir. Olası bir açıklama, önceden eğitilmiş ağların doğal görünümlü görüntülere uyum sağlamış olması ve bu filtrelerin görüntüye yeni bilgi eklememesidir. CLAHE ve keskinleştirmede toplam doğrulama doğruluğu 0,936'dan 0,942'ye çıkmış, ancak bu fark wild makro F1'e anlamlı biçimde yansımamıştır. Arka plan değiştirmenin kazanç sağlamamasında, maskenin bazı yaprakları eksik ayırması ve eğitim kümesinde zaten 6.754 gerçek saha görüntüsü bulunması etkili olmuş olabilir. Bu açıklamalar ayrı deneylerle sınanmamıştır.
+
+\subsubsection{Model birleştirme}
+Doğrulamadaki 0,041 kazanç testte 0,026'ya inmiştir. Birleştirme ayarlarının doğrulama bölümünde seçilmesi ve bu bölümde yalnızca 803 wild görüntü bulunması, doğrulama sonucunun iyimser kalmasının olası nedenleridir. Tür olasılığıyla çarpma, bitkinin de yanlış bilindiği hataları azaltmayı hedeflemektedir; aynı bitkinin iki hastalığı aynı katsayıyla çarpıldığından bunlar arasındaki karışıklığı çözememektedir.
+
+\subsubsection{Veri kalitesi}
+Hastalık modelinin verisinde pHash ile 181 yakın kopya çifti bulunmuştur. Bunların 59'unda etiketler farklıdır; bir kısmı, düz zeminli lab görüntülerinin birbirine benzemesinden kaynaklanan yanlış alarmdır. Wild test görüntülerinin yalnızca 1'inin, wild doğrulama görüntülerinin ise 21'inin eğitim bölümünde yakın kopyası vardır. Bu nedenle test sonuçlarında kopya kaynaklı sızıntı etkisinin ihmal edilebilir olduğu değerlendirilmiştir. Yeşil piksel oranı \%5'in altında kalan 124 wild görüntünün çoğunun çizim, meyve, yumru veya kuru dal olduğu görülmüştür. Eğitim verisinde kalan etiket hataları düzeltilmemiştir; hangi etiketin doğru olduğunun belirlenmesi uzman bilgisi gerektirmektedir.
+
+\subsubsection{Kısıtlamalar}
+\begin{itemize}
+\item Eğitimler tek tohum değeriyle yapılmıştır; küçük farkların rastlantısal olup olmadığı tekrarlı eğitimlerle sınanmamıştır.
+\item Wild test bölümünde, görüntüsü bulunan sınıflarda sınıf başına 14--52 görüntü vardır; sınıf bazlı F1 değerleri birkaç görüntüyle belirgin biçimde değişebilmektedir.
+\item Log dönüşümü, 384 piksel giriş, hastalık modelinde histogram eşitleme ve 162 sorunlu görüntüsü çıkarılmış veriyle eğitim denemeleri tamamlanmadan durdurulmuş, bu nedenle sonuç olarak raporlanmamıştır.
+\item Sistem, yaprak içermeyen bir fotoğrafı veya listede bulunmayan bir bitkiyi reddedememekte, her görüntüyü 28 sınıftan birine atamaktadır.
+\item Final hastalık sistemi üç model ve beş görünüm kullandığından, bir tahmin için 15 ileri geçiş gerekmektedir. Tablo~\ref{tab:ayarlar}'teki ekran kartında 100 test görüntüsünde ölçülen süre, görüntünün okunması dâhil ortanca 40~ms'dir.
+\end{itemize}
+
+\subsubsection{Gelecek çalışmalar}
+Karışan hastalık çiftleri için yeni saha görüntüsü toplanması, yanlış etiketlerin k-katlı çapraz doğrulama ve uzman denetimiyle bulunup düzeltilmesi ve deneylerin farklı tohum değerleriyle tekrarlanması önerilmektedir. Hızın önemli olduğu uygulamalarda yalnızca ConvNeXt-Tiny ve TTA kullanılabilir; bu seçenek testte 0,787 makro F1 vermiştir.
+
+\section{Sonuç}\label{sec:sonuc}
+Bu çalışmada, yaprak fotoğraflarından 13 bitki türünün ve 28 sınıfın (18 hastalık, 10 sağlıklı) saha koşullarında tanınması amaçlanmıştır. Laboratuvar ve saha veri kümeleri birleştirilip dengelenmiş, klasik görüntü işleme yöntemleri ile veri artırımı, çözünürlük, model birleştirme ve TTA karşılaştırılmıştır. Histogram eşitleme, CLAHE, keskinleştirme ve arka plan değiştirme anlamlı bir katkı sağlamamış; güçlü veri artırımı, yüksek çözünürlük ve model birleştirme başarımı artırmıştır. Saha test görüntülerinde türde 0,917, hastalıkta 0,795 makro F1 değerine ulaşılmıştır. Final sistem, fotoğraf yüklenerek denenebilen yerel bir kullanıcı arayüzüyle kullanıma sunulmuştur. Hastalık hatalarının çoğu aynı bitkinin hastalıkları arasındadır ve başarımın artırılması için daha fazla ve etiketi doğrulanmış saha görüntüsüne ihtiyaç duyulmaktadır.
+
+\section*{Ekip Üyelerinin Katkıları}
+\noindent Ceyda Ankara: hastalık modellerinin eğitimi, model birleştirme, test zamanı artırımı ve kullanıcı arayüzü.\\
+Ceren Mutlu: veri kümelerinin birleştirilmesi, kopya ayıklama, sınıf dengeleme ve veri kalitesi incelemesi.\\
+Süheyla Melike Turan: klasik görüntü işleme yöntemlerinin uygulanması, tür modeli deneyleri ve hata analizi.
+
+Deney sonuçlarının yorumlanması ve rapor yazımı ortak yürütülmüştür.
+
+\begin{thebibliography}{00}
+\bibitem{mohanty2016} S. P. Mohanty, D. P. Hughes, and M. Salathé, ``Using deep learning for image-based plant disease detection,'' \textit{Front. Plant Sci.}, vol.~7, Art. no.~1419, 2016.
+\bibitem{singh2020plantdoc} D. Singh, N. Jain, P. Jain, P. Kayal, S. Kumawat, and N. Batra, ``PlantDoc: A dataset for visual plant disease detection,'' in \textit{Proc. 7th ACM IKDD CoDS and 25th COMAD}, 2020, pp.~249--253.
+\bibitem{wei2024plantwild} T. Wei, Z. Chen, Z. Huang, and X. Yu, ``Benchmarking in-the-wild multimodal disease recognition and a versatile baseline,'' in \textit{Proc. 32nd ACM Int. Conf. Multimedia (MM)}, 2024, pp.~1593--1601.
+\bibitem{szeliski2022} R. Szeliski, \textit{Computer Vision: Algorithms and Applications}, 2nd ed. Cham, Switzerland: Springer, 2022.
+\bibitem{gonzalez2018} R. C. Gonzalez and R. E. Woods, \textit{Digital Image Processing}, 4th ed. New York, NY, USA: Pearson, 2018.
+\bibitem{hughes2015plantvillage} D. P. Hughes and M. Salathé, ``An open access repository of images on plant health to enable the development of mobile disease diagnostics,'' 2015, arXiv:1511.08060.
+\bibitem{deng2009imagenet} J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, ``ImageNet: A large-scale hierarchical image database,'' in \textit{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2009, pp.~248--255.
+\bibitem{he2016resnet} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \textit{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~770--778.
+\bibitem{liu2022convnext} Z. Liu, H. Mao, C.-Y. Wu, C. Feichtenhofer, T. Darrell, and S. Xie, ``A ConvNet for the 2020s,'' in \textit{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2022, pp.~11976--11986.
+\bibitem{szegedy2016inception} C. Szegedy, V. Vanhoucke, S. Ioffe, J. Shlens, and Z. Wojna, ``Rethinking the Inception architecture for computer vision,'' in \textit{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp.~2818--2826.
+\bibitem{zuiderveld1994clahe} K. Zuiderveld, ``Contrast limited adaptive histogram equalization,'' in \textit{Graphics Gems IV}, P. S. Heckbert, Ed. San Diego, CA, USA: Academic Press, 1994, pp.~474--485.
+\bibitem{bradski2000opencv} G. Bradski, ``The OpenCV library,'' \textit{Dr. Dobb's J. Softw. Tools}, vol.~25, no.~11, pp.~120--125, 2000.
+\bibitem{muller2021trivialaugment} S. G. Müller and F. Hutter, ``TrivialAugment: Tuning-free yet state-of-the-art data augmentation,'' in \textit{Proc. IEEE/CVF Int. Conf. Comput. Vis. (ICCV)}, 2021, pp.~774--782.
+\bibitem{zhong2020randomerasing} Z. Zhong, L. Zheng, G. Kang, S. Li, and Y. Yang, ``Random erasing data augmentation,'' in \textit{Proc. AAAI Conf. Artif. Intell.}, vol.~34, no.~7, 2020, pp.~13001--13008.
+\bibitem{paszke2019pytorch} A. Paszke \textit{et al.}, ``PyTorch: An imperative style, high-performance deep learning library,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~32, 2019, pp.~8024--8035.
+\bibitem{loshchilov2019adamw} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2019.
+\bibitem{loshchilov2017sgdr} I. Loshchilov and F. Hutter, ``SGDR: Stochastic gradient descent with warm restarts,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2017.
+\bibitem{micikevicius2018mixed} P. Micikevicius \textit{et al.}, ``Mixed precision training,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2018.
+\end{thebibliography}
+
+\end{document}

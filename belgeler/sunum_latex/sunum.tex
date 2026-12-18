@@ -1,0 +1,717 @@
+% BLM4142 Görüntü İşleme -- Dönem Projesi Sunumu (Beamer)
+% Derleme: pdflatex sunum.tex (iki kez). Görseller "gorseller" klasöründedir.
+% Overleaf: klasörü zip olarak yükleyin, derleyici olarak pdfLaTeX seçin.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\graphicspath{{gorseller/}}
+
+% ---------- Tema ----------
+\usetheme{Madrid}
+\useoutertheme{tree}
+\definecolor{yaprak}{HTML}{3B7A57}
+\definecolor{koyu}{HTML}{2C5B41}
+\definecolor{acik}{HTML}{D3E8D5}
+\definecolor{zemin}{HTML}{EEF6F0}
+\definecolor{yesil}{HTML}{2F8A3E}
+\definecolor{pas}{HTML}{C4521A}
+\definecolor{gri}{HTML}{8A968D}
+\usecolortheme[named=yaprak]{structure}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}{\insertcaption}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{title}{bg=acik,fg=koyu}
+\setbeamercolor{frametitle}{bg=white,fg=koyu}
+\setbeamercolor{block title}{bg=acik,fg=koyu}
+\setbeamercolor{block body}{bg=zemin,fg=black}
+% Üst alan (ağaç): kısa başlık, bölüm, alt bölüm
+\setbeamertemplate{frametitle}[default][left]
+\setbeamercolor{title in head/foot}{bg=koyu,fg=white}
+\setbeamercolor{section in head/foot}{bg=yaprak,fg=white}
+\setbeamercolor{subsection in head/foot}{bg=acik,fg=koyu}
+\setbeamerfont{title in head/foot}{size=\footnotesize,series=\bfseries}
+\setbeamerfont{section in head/foot}{size=\footnotesize}
+\setbeamerfont{subsection in head/foot}{size=\footnotesize}
+\setbeamertemplate{headline}{%
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=0.9ex,leftskip=0.4cm,rightskip=0.3cm plus1fil]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}\par\nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=0.9ex,leftskip=1.0cm,rightskip=0.3cm plus1fil]{section in head/foot}%
+    \usebeamerfont{section in head/foot}\ifnum\value{section}>0 $\llcorner$\hspace{0.5em}\insertsectionhead\fi
+  \end{beamercolorbox}\par\nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=0.9ex,leftskip=1.6cm,rightskip=0.3cm plus1fil]{subsection in head/foot}%
+    \usebeamerfont{subsection in head/foot}\ifnum\value{subsection}>0 $\llcorner$\hspace{0.5em}\insertsubsectionhead\fi
+  \end{beamercolorbox}%
+}
+% Alt bilgi: yalnızca sayfa numarası
+\setbeamertemplate{footline}{\hfill{\scriptsize\color{black!50}\insertframenumber}\hspace*{0.3cm}\vspace*{0.2cm}}
+
+% Konuşmacı notlarını PDF'e eklemek için alttaki satırın başındaki % işaretini kaldırın.
+% \setbeameroption{show notes}
+
+% ---------- Kısayollar ----------
+\newcommand{\artis}[2]{{\Large\bfseries\color{yesil}#1 $\rightarrow$ #2}}
+\newcommand{\dusus}[2]{{\Large\bfseries\color{pas}#1 $\rightarrow$ #2}}
+\newcommand{\etiket}[2]{\tikz[baseline=(e.base)]\node[fill=#1!15,text=#1!80!black,rounded corners=3pt,
+  inner xsep=6pt,inner ysep=4pt,font=\small\bfseries] (e) {#2};}
+\newcommand{\evet}[1]{\etiket{yesil}{Karar: #1}}
+\newcommand{\hayir}[1]{\etiket{pas}{Karar: #1}}
+\newcommand{\kucuk}[1]{{\footnotesize\color{black!65}#1}}
+% Görsel altı yazılar: her yazı kendi görselinin altında ortalanır
+\newcommand{\alty}[2]{\begin{minipage}[t]{#1\linewidth}\centering\footnotesize #2\end{minipage}}
+\newcommand{\ikili}[2]{\noindent\alty{0.485}{#1}\hfill\alty{0.485}{#2}\par}
+\newcommand{\uclu}[3]{\noindent\alty{0.32}{#1}\hfill\alty{0.32}{#2}\hfill\alty{0.32}{#3}\par}
+\newcommand{\dortlu}[4]{\noindent\alty{0.24}{#1}\hfill\alty{0.24}{#2}\hfill\alty{0.24}{#3}\hfill\alty{0.24}{#4}\par}
+% Fark çubuğu: {y}{etiket}{fark x 100}{renk}{F1}
+\newcommand{\farkcubuk}[5]{%
+  \fill[black!10] (-1,{#1-0.32}) rectangle (1,{#1+0.32});
+  \fill[#4] (0,{#1-0.17}) rectangle (#3,{#1+0.17});
+  \draw[black!60] (0,{#1-0.32}) -- (0,{#1+0.32});
+  \node[anchor=east,font=\footnotesize] at (-1.1,#1) {#2};
+  \node[anchor=west,font=\footnotesize\bfseries] at (4.3,#1) {#5};}
+% Önce/sonra noktaları: {y}{tür}{önce}{sonra}{renk}{yazılacak değer}
+\newcommand{\oncesonra}[6]{%
+  \draw[gri,thick] ({(#3-0.7)*20},#1) -- ({(#4-0.7)*20},#1);
+  \node[circle,fill=gri,inner sep=1.7pt] at ({(#3-0.7)*20},#1) {};
+  \node[circle,fill=#5,inner sep=1.7pt] at ({(#4-0.7)*20},#1) {};
+  \node[anchor=east,font=\scriptsize] at (0.3,#1) {#2};
+  \node[anchor=west,font=\scriptsize\bfseries] at (6.1,#1) {#6};}
+% Yatay çubuk: {y}{etiket}{uzunluk}{renk}{değer}
+\newcommand{\yataycubuk}[5]{%
+  \fill[#4] (0,{#1-0.28}) rectangle (#3,{#1+0.28});
+  \node[anchor=east,font=\scriptsize] at (-0.01,#1) {#2};
+  \node[anchor=west,font=\scriptsize\bfseries] at (#3,#1) {#5};}
+
+% Konu geçiş slaytı: sayfanın ortasında tek cümle
+% (kutu, sayfanın tam merkezine yerleştirilir; kenar boşluklarından etkilenmez)
+\newcommand{\gecis}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[inner sep=0pt] at (current page.center) {%
+      \begin{minipage}{0.80\paperwidth}
+        \begin{beamercolorbox}[wd=\linewidth,center,sep=18pt,rounded=true]{title}
+          \Large\bfseries\setlength{\baselineskip}{1.4em}#1\par
+        \end{beamercolorbox}
+      \end{minipage}};
+  \end{tikzpicture}}
+
+% ---------- Künye ----------
+\title[Bitki Hastalıkları Tespiti]{Bitki Hastalıkları Tespiti: Saha Görüntülerinde\\ İki Aşamalı Tür ve Hastalık Sınıflandırması}
+\author[Ankara, Mutlu, Turan]{Ceyda Ankara \and Ceren Mutlu \and Süheyla Melike Turan}
+\institute[BANÜ]{Bilgisayar Mühendisliği Bölümü\\ Bandırma Onyedi Eylül Üniversitesi}
+\date[22 Aralık 2026]{22 Aralık 2026}
+
+\begin{document}
+
+% ====================== KAPAK ======================
+\begin{frame}[plain]
+  \centering
+  \begin{beamercolorbox}[wd=\linewidth,center,sep=8pt,rounded=true]{title}
+    \usebeamerfont{title}\inserttitle
+  \end{beamercolorbox}
+  \vspace{6pt}
+  \includegraphics[width=0.92\linewidth]{kapak.jpg}\\[2pt]
+  \kucuk{Üst sıra: laboratuvar görüntüleri. Alt sıra: aynı 13 türün saha görüntüleri.}
+  \note{Projede iki model eğitildi: biri bitki türünü, diğeri hastalığı buluyor. Üst sıradaki laboratuvar görüntüleri kolay, alt sıradaki saha görüntüleri zor.}
+\end{frame}
+
+\begin{frame}{İçerik}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \tableofcontents[hideallsubsections]
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \includegraphics[width=0.85\linewidth]{icerik.jpg}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================== GİRİŞ ======================
+\section{Problem ve Amaç}
+
+\subsection{Problem tanımı}
+
+\begin{frame}{Amaç}
+  \begin{block}{Problem}
+    Tek bir yaprak fotoğrafından bitki türünü (13 sınıf) ve hastalığı (28 sınıf) belirlemek.
+  \end{block}
+  \begin{block}{Hedef}
+    Saha (wild) görüntülerinde güvenilir bir sınıflandırıcı elde etmek.
+  \end{block}
+  \begin{block}{Araştırılan soru}
+    Klasik görüntü işleme yöntemleri mi, yoksa veri artırımı, çözünürlük ve model birleştirme mi daha çok kazandırır?
+  \end{block}
+\end{frame}
+
+\subsection{Laboratuvar ve saha farkı}
+
+\begin{frame}{İlk hastalık modelimiz: laboratuvarda kolay, sahada zor}
+  Tek bir ResNet50 ağını 28 hastalık sınıfıyla eğittik ve kendi test görüntülerimizde denedik.
+  \vspace{4pt}
+
+  \begin{columns}[c]
+    \begin{column}{0.68\textwidth}
+      \includegraphics[width=\linewidth]{lab.jpg}\\[6pt]
+      \includegraphics[width=\linewidth]{dogal.jpg}
+    \end{column}
+    \begin{column}{0.28\textwidth}
+      {\Huge\bfseries\color{yesil}\%99,5}\\ \textbf{Laboratuvar}\\ \kucuk{Düz zeminde tek yaprak}
+
+      \vspace{0.7cm}
+      {\Huge\bfseries\color{pas}\%78,7}\\ \textbf{Saha}\\ \kucuk{Doğal ortam, karışık zemin}
+    \end{column}
+  \end{columns}
+  \vspace{4pt}
+  \kucuk{Yüzdeler ilk hastalık modelimizin test doğruluğudur: 3.828 laboratuvar, 847 saha görüntüsü.}
+  \note{Bu sayılar başka bir çalışmadan değil, kendi modelimizden. Bunlar başlangıç noktamız olan ilk hastalık modelinin sonuçları. Toplam doğruluk yüzde 95,7 çıkıyor ama bu sayı asıl sorunu gizliyor. Çalışmanın hedefi bu yüzden saha görüntülerindeki başarım. Final sistemde saha doğruluğu yüzde 81,1 oldu; sonuçlar bölümünde gösteriyoruz.}
+\end{frame}
+
+% ====================== VERİ ======================
+\section{Veri Kümesi ve Ölçüt}
+
+\begin{frame}[plain,c]
+  \gecis{Önce üç veri kümesini birleştirdik\\ ve başarıyı nasıl ölçeceğimizi belirledik.}
+\end{frame}
+
+\subsection{Veri kümesi}
+
+\begin{frame}{Veri kümesi ve sınıf dengeleme}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering
+      \small
+      \begin{tabular}{lrr}
+        \toprule
+        Tür & Önce & Sonra\\
+        \midrule
+        Domates & 15.277 & 1.500\\
+        Soya & 4.180 & 1.500\\
+        Elma & 3.056 & 1.500\\
+        Mısır & 2.908 & 1.500\\
+        Diğer beş tür & 1.505--2.343 & 1.500\\
+        Kiraz & 941 & 941\\
+        Çilek & 592 & 592\\
+        Ahududu & 526 & 526\\
+        Şeftali & 501 & 501\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{4pt}
+      \kucuk{Eğitim bölümündeki görüntü sayıları}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Veri kaynakları}\\
+      PlantVillage (laboratuvar), PlantDoc ve PlantWild (saha)
+
+      \vspace{8pt}
+      \textbf{Dengeleme}
+      \begin{itemize}
+        \item Tür başına en çok 1.500 görüntü, öncelik saha görüntülerinde
+        \item Küçük sınıflar için ağırlıklı örnekleme
+        \item Hastalık modelinde sınıf başına 500 görüntü
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Dengeleme yapılmazsa model kararsız kaldığında domates demeyi öğrenir. Hastalık modelinde yalnızca domates mozaik virüsü 475 görüntüde kaldı.}
+\end{frame}
+
+\subsection{Değerlendirme ölçütü}
+
+\begin{frame}{Değerlendirme ölçütü}
+  Ana ölçüt, saha görüntülerindeki \textbf{makro F1} skorudur: her sınıf için ayrı bir F1 skoru hesaplanır, sonra sınıfların ortalaması alınır.
+  \vspace{8pt}
+  \begin{itemize}
+    \item Küçük sınıflar da büyük sınıflar kadar ağırlık taşır.
+    \item Model seçimi yalnızca doğrulama bölümünde yapılmıştır (803 saha görüntüsü).
+    \item Test bölümü (847 saha görüntüsü) hiçbir seçimde kullanılmamıştır.
+    \item 0,01'den küçük farklar kazanç sayılmamıştır; bu pratik bir eşiktir.
+  \end{itemize}
+  \note{Doğrulama ve test görüntülerinin yaklaşık yüzde 82'si laboratuvardan geliyor. Toplam doğruluğa baksaydık sahadaki sorunu göremezdik.}
+\end{frame}
+
+% ====================== TÜR MODELİ ======================
+\section{Tür Modeli}
+
+\begin{frame}[plain,c]
+  \gecis{Önce fotoğraftaki bitkinin türünü\\ bulan modeli geliştirdik.}
+\end{frame}
+
+\subsection{Temel model ve hatalar}
+
+\begin{frame}{İlk tür modeli (13 bitki)}
+  \begin{columns}[c]
+    \begin{column}{0.64\textwidth}
+      \small\renewcommand{\arraystretch}{1.2}
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Ayar & Değer\\
+        \midrule
+        Ağ & ResNet50 (ImageNet)\\
+        Giriş boyutu & $224 \times 224$ piksel\\
+        Eğitim & 20 epok, yığın boyutu 32\\
+        Eniyileme & AdamW, öğrenme oranı 0,0003\\
+        Öğrenme oranı planı & Kosinüs azaltma\\
+        Etiket yumuşatma & 0,1\\
+        Veri artırımı & Kırpma, çevirme, döndürme, renk\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      {\Huge\bfseries\color{yesil}0,891}\\[4pt]
+      Saha makro F1 (doğrulama)
+
+      \vspace{8pt}
+      \kucuk{Tür deneyleri bu değerle karşılaştırılmıştır. Baştaki \%99,5 ise hastalık modelinin laboratuvar doğruluğudur.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hata analizi deneyleri belirledi}
+  \includegraphics[width=\linewidth]{hatalar.jpg}\par\vspace{3pt}
+  \dortlu{\textbf{Biber}\\ domates dendi (\%93)}{\textbf{Domates}\\ patates dendi (\%92)}{\textbf{Kiraz}\\ elma dendi (\%91)}{\textbf{Üzüm} (etiket şüpheli)\\ elma dendi (\%93)}
+
+  \vspace{6pt}
+  {\color{yaprak}Hata örnekleri, modelin bazı bitki türlerini birbirine karıştırdığını gösteriyor.}
+  \note{Yüzdeler modelin yanlış cevabına verdiği olasılık. Son görüntü üzüm diye etiketlenmiş ama meyveler elmaya benziyor; hata etikette olabilir.}
+\end{frame}
+
+\subsection{Deneyler}
+
+\begin{frame}{Klasik görüntü işleme deneyleri}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \includegraphics[width=\linewidth]{filtreler.jpg}\par\vspace{3pt}
+      \dortlu{Orijinal}{Hist. eşitleme}{CLAHE}{Keskinleştirme}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}lcl@{}}
+        \toprule
+        Yöntem & Makro F1 & Karar\\
+        \midrule
+        \textbf{Temel model} & \textbf{0,891} & --\\
+        Histogram eşitleme & 0,881 & {\color{pas}Kullanılmadı}\\
+        CLAHE & 0,886 & {\color{pas}Kullanılmadı}\\
+        Keskinleştirme & 0,895 & {\color{pas}Kullanılmadı}\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{8pt}
+      En iyi fark 0,004; 0,01 eşiğinin altında.
+
+      \vspace{6pt}
+      \hayir{üçü de kullanılmadı}
+    \end{column}
+  \end{columns}
+  \note{Olası açıklama: ön eğitimli ağ doğal görünümlü görüntülere alışık, bu filtreler yeni bilgi eklemiyor. Histogram eşitlemedeki yüzde 93 toplam doğruluktu; temel model de yüzde 93,6 veriyordu.}
+\end{frame}
+
+\begin{frame}{Güçlü veri artırımı}
+  \includegraphics[width=\linewidth]{artirma.jpg}\par\vspace{3pt}
+  \dortlu{Orijinal}{Bölge silme}{Aşırı kontrast}{Renk tersleme ve silme}
+
+  \vspace{6pt}
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \artis{0,891}{0,907}\\[4pt]
+      \evet{kullanıldı}
+    \end{column}
+    \begin{column}{0.60\textwidth}
+      \small Her görüntüye rastgele bir işlem (TrivialAugment), dörtte birinde rastgele bölge silme (Random Erasing). Yalnızca eğitimde uygulanır.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Giriş çözünürlüğü: 224'ten 320 piksele}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \includegraphics[width=\linewidth]{cozunurluk.jpg}\par\vspace{3pt}
+      \ikili{$224 \times 224$ piksel}{$320 \times 320$ piksel}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \artis{0,891}{0,905}
+
+      \vspace{8pt}
+      \small Küçük lekeler ve yaprak kenarı dişleri 224 pikselde birkaç noktaya iniyor. 320 pikselde yaklaşık iki kat piksel var.
+
+      \vspace{8pt}
+      \evet{kullanıldı}
+    \end{column}
+  \end{columns}
+  \note{İki kare yaprağın aynı parçası; modele giden pikseller görünecek kadar büyütüldü.}
+\end{frame}
+
+\begin{frame}{Tür modeli deneylerinin özeti}
+  \centering
+  \begin{tikzpicture}[x=1.25cm,y=0.68cm]
+    \farkcubuk{0}{Histogram eşitleme}{-1.0}{pas}{0,881}
+    \farkcubuk{-1}{CLAHE}{-0.5}{pas}{0,886}
+    \farkcubuk{-2}{Keskinleştirme}{0.4}{pas}{0,895}
+    \farkcubuk{-3}{320 piksel}{1.4}{yesil}{0,905}
+    \farkcubuk{-4}{Güçlü veri artırımı}{1.6}{yesil}{0,907}
+    \farkcubuk{-5}{\textbf{Artırım + 320 piksel}}{3.0}{yesil}{0,921}
+  \end{tikzpicture}
+
+  \vspace{4pt}
+  \kucuk{Çubuk: temel modele (0,891) göre fark. Yeşil: final modele girdi, turuncu: girmedi. Gri şerit: $\pm 0{,}01$ aralığı.}
+
+  \vspace{4pt}
+  \evet{güçlü artırım + 320 piksel final tür modeli oldu}
+\end{frame}
+
+\subsection{Test sonuçları}
+
+\begin{frame}{Tür modeli test sonuçları}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.85cm,y=0.41cm]
+        \oncesonra{0}{Kiraz}{0.738}{0.895}{yesil}{0,895}
+        \oncesonra{-1}{Biber}{0.754}{0.867}{yesil}{0,867}
+        \oncesonra{-2}{Soya}{0.872}{0.950}{yesil}{0,950}
+        \oncesonra{-3}{Ahududu}{0.889}{0.963}{yesil}{0,963}
+        \oncesonra{-4}{Elma}{0.876}{0.913}{yesil}{0,913}
+        \oncesonra{-5}{Kabak}{0.927}{0.963}{yesil}{0,963}
+        \oncesonra{-6}{Domates}{0.909}{0.937}{yesil}{0,937}
+        \oncesonra{-7}{Şeftali}{0.830}{0.857}{yesil}{0,857}
+        \oncesonra{-8}{Yaban mersini}{0.865}{0.889}{yesil}{0,889}
+        \oncesonra{-9}{Çilek}{0.963}{0.981}{yesil}{0,981}
+        \oncesonra{-10}{Mısır}{0.974}{0.987}{yesil}{0,987}
+        \oncesonra{-11}{Üzüm}{0.920}{0.912}{pas}{0,912}
+        \oncesonra{-12}{Patates}{0.839}{0.809}{pas}{0,809}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \small
+      Saha makro F1\\[5pt] \artis{0,874}{0,917}
+
+      \vspace{6pt}
+      Saha doğruluğu\\[5pt] \artis{\%88,5}{\%92,2}
+
+      \vspace{6pt}
+      Test zamanı artırımı (TTA, 6 görünüm) dahildir; onsuz F1 0,908.
+
+      \vspace{6pt}
+      \kucuk{Gri: temel model. Yeşil: yükseldi, turuncu: düştü. Eksen 0,70--1,00.}
+    \end{column}
+  \end{columns}
+  \note{Kiraz ve biber en çok düzelen türler. Patates 0,839'dan 0,809'a geriledi; testte yalnızca 45 patates saha görüntüsü var, bir kısmı oynaklık olabilir.}
+\end{frame}
+
+% ====================== HASTALIK MODELİ ======================
+\section{Hastalık Modeli}
+
+\begin{frame}[plain,c]
+  \gecis{Tür modeli hazırdı;\\ sıra hastalığı bulan modeldeydi.}
+\end{frame}
+
+\subsection{Temel model ve hatalar}
+
+\begin{frame}{İlk hastalık modeli ve hata dağılımı}
+  \begin{columns}[c]
+    \begin{column}{0.34\textwidth}
+      {\Huge\bfseries\color{pas}0,781}\\[4pt]
+      Doğrulama saha makro F1
+
+      \vspace{8pt}
+      \small ResNet50, 320 piksel, güçlü veri artırımı, 28 sınıf
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \textbf{803 saha görüntüsünde 171 hata}
+
+      \vspace{6pt}
+      \begin{tikzpicture}[x=0.048cm,y=1cm]
+        \fill[pas] (0,0) rectangle (98,1);
+        \fill[yaprak] (99,0) rectangle (172,1);
+        \node[white,font=\Large\bfseries] at (49,0.5) {98};
+        \node[white,font=\Large\bfseries] at (135.5,0.5) {73};
+        \node[anchor=north,font=\footnotesize,align=center] at (49,-0.1) {Bitki doğru,\\ hastalık yanlış};
+        \node[anchor=north,font=\footnotesize,align=center] at (135.5,-0.1) {Bitki de\\ yanlış};
+      \end{tikzpicture}
+
+      \vspace{6pt}
+      \small İkinci grupta daha güçlü olan tür modeli yardımcı olabilir.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{En çok karışan hastalık çiftleri}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{cift1.jpg}\par\vspace{3pt}
+      \ikili{Gri yaprak\\ lekesi}{Kuzey yaprak\\ yanıklığı}
+
+      \vspace{10pt}
+      {\large\bfseries Mısır}\\[3pt]
+      \etiket{pas}{14 hata}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{cift2.jpg}\par\vspace{3pt}
+      \ikili{Erken\\ yanıklık}{Geç\\ yanıklık}
+
+      \vspace{10pt}
+      {\large\bfseries Patates}\\[3pt]
+      \etiket{pas}{12 hata}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{cift3.jpg}\par\vspace{3pt}
+      \ikili{Sarı yaprak\\ kıvırcıklığı}{Mozaik\\ virüsü}
+
+      \vspace{10pt}
+      {\large\bfseries Domates}\\[3pt]
+      \etiket{pas}{12 hata}
+    \end{column}
+  \end{columns}
+
+  \vspace{12pt}
+  \centering
+  \kucuk{Doğrulama saha görüntüleri, ResNet50. Sayılar iki yöndeki karışmanın toplamıdır.}
+\end{frame}
+
+\subsection{Deneyler}
+
+\begin{frame}{İki aşamalı tahmin: tür olasılığıyla ağırlıklandırma}
+  \[
+    \hat{h} = \arg\max_{h}\; P_{\text{hastalık}}(h \mid x)\cdot P_{\text{tür}}\bigl(t(h) \mid x\bigr)
+  \]
+  \kucuk{$x$: görüntü, $h$: hastalık sınıfı, $t(h)$: o hastalığın bitki türü.}
+
+  \vspace{6pt}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \small
+      \begin{tabular}{@{}lccc@{}}
+        \toprule
+        Aday & Hastalık & Tür & Çarpım\\
+        \midrule
+        Domates geç yanıklığı & 0,50 & 0,20 & 0,10\\
+        \textbf{Patates geç yanıklığı} & 0,40 & 0,75 & \textbf{0,30}\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{4pt}
+      \kucuk{Hesabı anlatmak için seçilmiş örnek sayılar, ölçüm değildir.}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \artis{0,781}{0,795}
+
+      \vspace{4pt}
+      \small Yeni eğitim gerekmedi.
+
+      \vspace{4pt}
+      \evet{kullanıldı}
+    \end{column}
+  \end{columns}
+  \note{Hastalık modeli tek başına domates derdi. Tür modeli patatesten daha emin olduğu için çarpım patatesi öne geçiriyor.}
+\end{frame}
+
+\begin{frame}{Arka plan değiştirme kazanç sağlamadı}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \includegraphics[width=\linewidth]{arkaplan.jpg}\par\vspace{3pt}
+      \uclu{Orijinal}{Bulunan maske}{Yeni arka plan}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \dusus{0,781}{0,777}
+
+      \vspace{6pt}
+      \small
+      \textbf{Fikir:} laboratuvar görüntüsünün düz zeminini saha zeminiyle değiştirmek.
+
+      \vspace{6pt}
+      \textbf{Olası neden:} maske her yaprakta temiz çıkmıyor; alttaki parlak elma yaprağının bir bölümü kesilmiş.
+
+      \vspace{6pt}
+      \hayir{kullanılmadı}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hastalık modeli deneylerinin özeti}
+  \centering
+  \begin{tikzpicture}[x=1.25cm,y=0.56cm]
+    \farkcubuk{0}{Arka plan değiştirme}{-0.4}{pas}{0,777}
+    \farkcubuk{-1}{ConvNeXt-Tiny}{1.1}{yesil}{0,792}
+    \farkcubuk{-2}{ConvNeXt + keskinleştirme}{1.2}{yesil!35}{0,793}
+    \fill[pas] (1.1,-2.17) rectangle (1.2,-1.83);
+    \farkcubuk{-3}{ResNet50 $\times$ tür}{1.4}{yesil}{0,795}
+    \farkcubuk{-4}{ConvNeXt + ResNet50}{2.4}{yesil}{0,805}
+    \farkcubuk{-5}{ConvNeXt $\times$ tür}{2.7}{yesil}{0,808}
+    \farkcubuk{-6}{İki ağ $\times$ tür}{3.9}{yesil}{0,820}
+    \farkcubuk{-7}{\textbf{İki ağ $\times$ tür + TTA}}{4.1}{koyu}{0,822}
+  \end{tikzpicture}
+
+  \vspace{3pt}
+  \kucuk{Çubuk: ilk ResNet50 modeline (0,781) göre fark. Gri alan: $\pm$0,01 eşik. Turuncu: görüntü işleme denemesinin kendi katkısı, kullanılmadı. Yeşil: final sisteme giden ara adım. Koyu yeşil: final sistem.}
+
+  \vspace{3pt}
+  \evet{iki ağ $\times$ tür + TTA final sistem oldu}
+  \note{Keskinleştirme testten sonra ve yalnızca doğrulama bölümünde denendi. ConvNeXt tek başına sınırda bir kazanç verdi, asıl katkısı birleşimde oldu. Keskinleştirmenin farkı ConvNeXt'e göre ölçülür: 0,792'den 0,793'e, yani eşiğin altında. Yeşil satırlar ayrı ayrı kullanılmaz; hepsi son satırdaki final sistemin içinde yer alır.}
+\end{frame}
+
+\begin{frame}[plain,c]
+  \gecis{Deneylerin sonunda üç model\\ tek bir sistemde birleşti.}
+\end{frame}
+
+\begin{frame}{Final sistem: üç model birlikte çalışır}
+  \centering
+  \begin{tikzpicture}[
+      model/.style={draw=yaprak,fill=white,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,text width=2.6cm},
+      adim/.style={draw=yaprak,fill=yesil!12,rounded corners=3pt,align=center,font=\small,minimum height=0.9cm,text width=2.2cm},
+      ok/.style={-{Stealth[length=2.2mm]},thick,yaprak}]
+    \fill[zemin,draw=acik,rounded corners=5pt] (2.75,-0.6) rectangle (6.05,2.2);
+    \node[font=\footnotesize\bfseries,text=koyu] at (4.4,1.9) {Hangi hastalık? (28 sınıf)};
+    \fill[acik!45,draw=acik,rounded corners=5pt] (2.75,-2.35) rectangle (6.05,-0.85);
+    \node[font=\footnotesize\bfseries,text=koyu] at (4.4,-1.07) {Hangi bitki? (13 tür)};
+    \node (foto) at (0,0.25) {\includegraphics[width=1.8cm]{karar_ornek.jpg}};
+    \node[font=\scriptsize,align=center] at (0,-1.45) {Fotoğrafın\\ 5 görünümü (TTA)};
+    \node[model] (rn) at (4.4,1.15) {ResNet50};
+    \node[model] (cnx) at (4.4,0) {ConvNeXt-Tiny};
+    \node[model] (tur) at (4.4,-1.75) {ResNet50};
+    \node[adim] (ort) at (8.0,0.575) {\textbf{1.} Ortalama\\ \scriptsize 28 hastalık olasılığı};
+    \node[adim] (car) at (10.9,-0.6) {\textbf{2.} Çarpım\\ \scriptsize hastalık $\times$ bitki};
+    \node[adim,fill=yesil!35,font=\small\bfseries] (kar) at (10.9,-2.0) {3. Karar\\ \scriptsize\mdseries en yüksek puan};
+    \draw[ok] (foto.east) -- (rn.west);
+    \draw[ok] (foto.east) -- (cnx.west);
+    \draw[ok] (foto.east) -- (tur.west);
+    \draw[ok] (rn.east) -- (ort.west);
+    \draw[ok] (cnx.east) -- (ort.west);
+    \draw[ok] (ort.east) -| (car.north);
+    \draw[ok] (tur.east) -- (7.4,-1.75) |- (car.west);
+    \draw[ok] (car.south) -- (kar.north);
+  \end{tikzpicture}
+
+  \vspace{6pt}
+  \small İki hastalık modelinin ortak cevabı, tür modelinin bulduğu bitkiyle çarpılır. Bitkisi uymayan hastalıkların puanı düşer.
+  \note{Fotoğraf üç modele de verilir. İki hastalık modeli aynı soruyu sorar: hangi hastalık? Cevaplarının ortalaması alınır. Tür modeli ise yalnızca bitkiyi bulur. Her hastalığın puanı, o hastalığın bitkisine tür modelinin verdiği olasılıkla çarpılır ve en yüksek puan seçilir. Sonraki slaytta bunu gerçek bir fotoğrafla gösteriyoruz.}
+\end{frame}
+
+\begin{frame}{Final sistem nasıl karar veriyor?}
+  \begin{columns}[c]
+    \begin{column}{0.27\textwidth}
+      \centering
+      \includegraphics[width=0.8\linewidth]{karar_ornek.jpg}\\[3pt]
+      \kucuk{Etiketi: patates, erken yanıklık}
+    \end{column}
+    \begin{column}{0.70\textwidth}
+      \small\renewcommand{\arraystretch}{1.25}
+      \begin{tabular}{@{}lcc@{}}
+        \toprule
+        & \textbf{Domates,} & \textbf{Patates,}\\[-4pt]
+        & bakteriyel leke & erken yanıklık\\
+        \midrule
+        \textbf{1.} İki hastalık modelinin ortalaması & \%52 & \%15\\
+        \textbf{2.} Tür modeli: bu bitki mi? & \%16 & \%74\\
+        \midrule
+        \textbf{3.} İkisinin çarpımı & \%8 & \textbf{\color{yesil}\%11}\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{5pt}
+      \etiket{yesil}{Karar: patates, erken yanıklık}
+
+      \vspace{5pt}
+      Hastalık modelleri domates dedi. Tür modeli bitkiyi patates gördüğü için karar değişti.
+    \end{column}
+  \end{columns}
+
+  \vspace{8pt}
+  \kucuk{Üç model de fotoğrafın 5 görünümüne bakar, ortalama alınır (TTA). Örnek doğrulama bölümünden seçildi.}
+  \note{Önce iki hastalık modelinin olasılıklarının ortalamasını alıyoruz. Sonra her hastalığı, tür modelinin o bitkiye verdiği olasılıkla çarpıyoruz ve en yüksek sonucu seçiyoruz. Tabloda 28 sınıftan en yüksek ikisi var. Bu çarpım her fotoğrafı düzeltmiyor: doğrulamada 12 tahmini düzeltti, 3 tahmini bozdu; testte 4 tahmini düzeltti, 10 tahmini bozdu. Yöntemi doğrulama sonucuna göre seçtik ve test sonucuna bakıp değiştirmedik.}
+\end{frame}
+
+\subsection{Test sonuçları}
+
+\begin{frame}[plain,c]
+  \gecis{Bu sistem, hiç görmediği test fotoğraflarında\\ ne kadar başarılı?}
+\end{frame}
+
+\begin{frame}{Hastalık sisteminin test sonuçları}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \begin{tikzpicture}[x=4cm,y=0.37cm]
+        \yataycubuk{0}{Çilek, sağlıklı}{0.963}{yesil}{0,963}
+        \yataycubuk{-1}{Üzüm siyah çürüklük}{0.960}{yesil}{0,960}
+        \yataycubuk{-2}{Ahududu, sağlıklı}{0.945}{yesil}{0,945}
+        \yataycubuk{-3}{Soya, sağlıklı}{0.938}{yesil}{0,938}
+        \yataycubuk{-4}{Mısır pası}{0.937}{yesil}{0,937}
+        \yataycubuk{-5.6}{Domates geç yanıklık}{0.692}{pas}{0,692}
+        \yataycubuk{-6.6}{Biber bakteriyel leke}{0.684}{pas}{0,684}
+        \yataycubuk{-7.6}{Domates mozaik virüsü}{0.667}{pas}{0,667}
+        \yataycubuk{-8.6}{Patates erken yanıklık}{0.649}{pas}{0,649}
+        \yataycubuk{-9.6}{Domates erken yanıklık}{0.639}{pas}{0,639}
+        \yataycubuk{-10.6}{Mısır kuzey yanıklığı}{0.591}{pas}{0,591}
+        \yataycubuk{-11.6}{Domates septoria}{0.588}{pas}{0,588}
+        \yataycubuk{-12.6}{Mısır gri yaprak lekesi}{0.581}{pas}{0,581}
+        \yataycubuk{-13.6}{Domates bakteriyel leke}{0.575}{pas}{0,575}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \small
+      Saha makro F1\\[5pt] \artis{0,769}{0,795}
+
+      \vspace{6pt}
+      Saha doğruluğu\\[5pt] \artis{\%78,7}{\%81,1}
+
+      \vspace{6pt}
+      847 görüntüde 160 hata: 99'unda yalnızca hastalık, 61'inde bitki de yanlış.
+
+      \vspace{6pt}
+      \kucuk{En yüksek beş sınıf ve 0,70'in altındaki dokuz sınıf gösterilmiştir.}
+    \end{column}
+  \end{columns}
+  \note{Kazanç doğrulamada 0,041, testte 0,026; seçimler doğrulamada yapıldığı için oradaki değer biraz iyimser. Domates kırmızı örümceğinin saha test görüntüsü yok, ölçüm 27 sınıf üzerinden.}
+\end{frame}
+
+% ====================== DEMODAN ÖRNEKLER ======================
+\begin{frame}{Demodan örnek tahminler}
+  \includegraphics[width=\linewidth,trim=0 54 0 54,clip]{demo_ornek.jpg}\par\vspace{3pt}
+  \dortlu{\textbf{Mısır}\\ Etiket: yaygın pas\\ Tahmin: yaygın pas\\[4pt] \etiket{yesil}{Doğru, \%93}}%
+         {\textbf{Domates}\\ Etiket: yaprak küfü\\ Tahmin: yaprak küfü\\[4pt] \etiket{yesil}{Doğru, \%94}}%
+         {\textbf{Patates}\\ Etiket: geç yanıklık\\ Tahmin: geç yanıklık\\[4pt] \etiket{yesil}{Doğru, \%91}}%
+         {\textbf{Mısır}\\ Etiket: gri yaprak lekesi\\ Tahmin: kuzey yanıklığı\\[4pt] \etiket{pas}{Yanlış, \%93}}
+
+  \vspace{4pt}
+  Yüksek skor her zaman doğru cevap demek değildir: son örnek, en çok karışan mısır çiftinden.
+
+  \vspace{4pt}
+  \kucuk{Test bölümünden seçilmiş dört saha görüntüsü. Yüzde: model skoru. Tüm saha testinde doğruluk \%81,1.}
+  \note{İlk üç örnekte sistem hem bitkiyi hem hastalığı doğru buldu. Dördüncüde bitki doğru, hastalık yanlış; gri yaprak lekesi ile kuzey yaprak yanıklığı en çok karıştırdığımız çiftti. Örnekleri biz seçtik, genel başarıyı test sonuçları gösteriyor.}
+\end{frame}
+
+% ====================== KAPANIŞ ======================
+\begin{frame}[plain]
+  \centering
+  \vspace{0.6cm}
+  {\Huge\bfseries\color{yaprak}Teşekkürler}
+
+  \vspace{0.8cm}
+  {\large\bfseries Ceyda Ankara\\[3pt] Ceren Mutlu\\[3pt] Süheyla Melike Turan}
+
+  \vspace{0.7cm}
+  BLM4142 Görüntü İşleme\\[2pt]
+  {\small \insertinstitute}\\[6pt]
+  \insertdate
+\end{frame}
+
+\end{document}

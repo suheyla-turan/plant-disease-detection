@@ -1,0 +1,5 @@
+TTA,wild_f1,wild_acc,acc
+normal (merkez),0.9211,0.9153,0.9384
+merkez+hflip,0.921,0.9191,0.9382
+5 gorunum,0.9245,0.9253,0.9455
+6 gorunum,0.9275,0.9265,0.9458

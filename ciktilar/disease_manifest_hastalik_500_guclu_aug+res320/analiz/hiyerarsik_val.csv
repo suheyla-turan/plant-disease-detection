@@ -1,0 +1,5 @@
+yontem,wild_f1,wild_acc,acc,wild_tur_dogru
+sadece hastalık modeli,0.7805,0.787,0.9567,0.9091
+hiyerarşik (sert),0.7907,0.797,0.9133,0.9153
+hiyerarşik (yumuşak),0.7953,0.802,0.9542,0.9253
+"hiyerarşik (yumuşak, sqrt)",0.7901,0.797,0.9563,0.9203

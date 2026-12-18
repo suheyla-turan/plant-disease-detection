@@ -1,0 +1,804 @@
+path,split,species,disease,label,source,domain,raw_class,pred,conf,w,h,dogru
+val/apple__healthy/plantwild_000223.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.930238,512,512,True
+val/apple__healthy/plantwild_000230.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9388725,300,300,True
+val/apple__healthy/plantwild_000247.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9429738,512,341,True
+val/tomato__septoria_leaf_spot/plantdoc_000285.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.9200659,512,288,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000304.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.9411888,512,380,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000307.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.91192347,500,375,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000312.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.9095037,512,512,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000323.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.9054224,512,489,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000326.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.9304548,387,512,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000329.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.9226695,295,320,True
+val/blueberry__healthy/plantdoc_000352.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.6502844,400,300,True
+val/blueberry__healthy/plantdoc_000356.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.867385,512,384,True
+val/blueberry__healthy/plantdoc_000365.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.91069764,512,341,True
+val/blueberry__healthy/plantdoc_000367.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.9405405,512,384,True
+val/tomato__yellow_leaf_curl_virus/plantdoc_000376.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantdoc,wild,Tomato leaf yellow virus,tomato,0.8849096,512,341,True
+val/blueberry__healthy/plantdoc_000384.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.7207221,480,360,True
+val/blueberry__healthy/plantdoc_000390.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.88822466,288,512,True
+val/blueberry__healthy/plantdoc_000391.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.84937006,512,382,True
+val/blueberry__healthy/plantdoc_000424.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.93911153,512,384,True
+val/blueberry__healthy/plantdoc_000435.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.7249718,512,384,True
+val/blueberry__healthy/plantdoc_000440.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.94820005,512,409,True
+val/blueberry__healthy/plantdoc_000444.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.94942385,512,343,True
+val/cherry__healthy/plantdoc_000452.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,cherry,0.68896425,512,512,True
+val/cherry__healthy/plantdoc_000467.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,cherry,0.82865804,428,512,True
+val/blueberry__healthy/plantdoc_000474.jpg,val,blueberry,healthy,blueberry__healthy,plantdoc,wild,Blueberry leaf,blueberry,0.90746397,512,288,True
+val/cherry__healthy/plantdoc_000487.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,cherry,0.9242188,350,300,True
+val/cherry__healthy/plantdoc_000489.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,cherry,0.7614104,429,512,True
+val/cherry__healthy/plantdoc_000496.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,cherry,0.79475445,512,384,True
+val/cherry__healthy/plantdoc_000503.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,cherry,0.779364,340,512,True
+val/cherry__healthy/plantdoc_000507.jpg,val,cherry,healthy,cherry__healthy,plantdoc,wild,Cherry leaf,apple,0.5458966,384,512,False
+val/potato__early_blight/plantdoc_000510.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,tomato,0.9266887,225,300,False
+val/potato__early_blight/plantdoc_000531.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,potato,0.84031,512,304,True
+val/potato__early_blight/plantdoc_000537.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,potato,0.90327877,512,339,True
+val/potato__early_blight/plantdoc_000538.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,potato,0.8386535,512,358,True
+val/potato__early_blight/plantdoc_000546.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,potato,0.5970082,512,410,True
+val/potato__early_blight/plantdoc_000554.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,potato,0.77758896,500,500,True
+val/potato__early_blight/plantdoc_000559.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,potato,0.925159,512,512,True
+val/corn__common_rust/plantdoc_000577.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9188646,512,384,True
+val/potato__early_blight/plantdoc_000588.jpg,val,potato,early_blight,potato__early_blight,plantdoc,wild,Potato leaf early blight,apple,0.54189295,512,341,False
+val/corn__common_rust/plantdoc_000606.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9160027,341,512,True
+val/corn__common_rust/plantdoc_000607.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9103255,390,280,True
+val/corn__common_rust/plantdoc_000609.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.92841053,288,512,True
+val/corn__common_rust/plantdoc_000616.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9122136,450,338,True
+val/corn__common_rust/plantdoc_000617.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.91286755,449,512,True
+val/corn__common_rust/plantdoc_000623.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.91405696,512,384,True
+val/corn__common_rust/plantdoc_000624.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.88539755,512,370,True
+val/corn__common_rust/plantdoc_000638.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.94131154,512,384,True
+val/corn__common_rust/plantdoc_000639.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.90105087,512,172,True
+val/corn__common_rust/plantdoc_000643.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.90453374,512,384,True
+val/corn__common_rust/plantdoc_000664.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9271395,300,200,True
+val/corn__common_rust/plantdoc_000670.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9067752,500,512,True
+val/grape__healthy/plantdoc_000672.jpg,val,grape,healthy,grape__healthy,plantdoc,wild,grape leaf,grape,0.88584644,512,341,True
+val/corn__common_rust/plantdoc_000682.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.9044068,512,239,True
+val/corn__common_rust/plantdoc_000686.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.91491663,512,384,True
+val/corn__common_rust/plantdoc_000689.jpg,val,corn,common_rust,corn__common_rust,plantdoc,wild,Corn rust leaf,corn,0.91168886,512,387,True
+val/tomato__leaf_mold/plantdoc_000736.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.90975815,512,384,True
+val/grape__healthy/plantdoc_000741.jpg,val,grape,healthy,grape__healthy,plantdoc,wild,grape leaf,grape,0.92421186,512,341,True
+val/tomato__leaf_mold/plantdoc_000763.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.9009362,512,384,True
+val/tomato__leaf_mold/plantdoc_000764.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.93904173,431,512,True
+val/tomato__leaf_mold/plantdoc_000770.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.50164634,512,384,True
+val/tomato__leaf_mold/plantdoc_000775.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.9096593,512,384,True
+val/tomato__leaf_mold/plantdoc_000783.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.94474256,432,231,True
+val/tomato__leaf_mold/plantdoc_000784.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.92898005,512,384,True
+val/tomato__leaf_mold/plantdoc_000785.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.919299,512,480,True
+val/tomato__leaf_mold/plantdoc_000788.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.9507049,512,384,True
+val/tomato__leaf_mold/plantdoc_000799.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.8810117,238,155,True
+val/tomato__leaf_mold/plantdoc_000804.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.9097769,512,384,True
+val/tomato__leaf_mold/plantdoc_000808.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.62241405,512,384,True
+val/tomato__leaf_mold/plantdoc_000811.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.8465466,512,384,True
+val/soybean__healthy/plantdoc_000841.jpg,val,soybean,healthy,soybean__healthy,plantdoc,wild,Soyabean leaf,potato,0.78191006,288,512,False
+val/tomato__leaf_mold/plantdoc_000857.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantdoc,wild,Tomato mold leaf,tomato,0.90577805,450,304,True
+val/soybean__healthy/plantdoc_000866.jpg,val,soybean,healthy,soybean__healthy,plantdoc,wild,Soyabean leaf,squash,0.37457263,512,390,False
+val/soybean__healthy/plantdoc_000873.jpg,val,soybean,healthy,soybean__healthy,plantdoc,wild,Soyabean leaf,soybean,0.8881365,512,384,True
+val/soybean__healthy/plantdoc_000874.jpg,val,soybean,healthy,soybean__healthy,plantdoc,wild,Soyabean leaf,soybean,0.87499267,512,340,True
+val/soybean__healthy/plantdoc_000890.jpg,val,soybean,healthy,soybean__healthy,plantdoc,wild,Soyabean leaf,soybean,0.93983024,512,422,True
+val/squash__powdery_mildew/plantdoc_000893.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantdoc,wild,Squash Powdery mildew leaf,squash,0.9300942,512,384,True
+val/squash__powdery_mildew/plantdoc_000934.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantdoc,wild,Squash Powdery mildew leaf,squash,0.91308117,512,384,True
+val/squash__powdery_mildew/plantdoc_000936.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantdoc,wild,Squash Powdery mildew leaf,squash,0.93169904,409,307,True
+val/squash__powdery_mildew/plantdoc_001007.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantdoc,wild,Squash Powdery mildew leaf,squash,0.90943605,384,512,True
+val/squash__powdery_mildew/plantdoc_001011.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantdoc,wild,Squash Powdery mildew leaf,squash,0.9080599,512,384,True
+val/tomato__mosaic_virus/plantdoc_001019.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantdoc,wild,Tomato leaf mosaic virus,tomato,0.8436548,248,212,True
+val/tomato__mosaic_virus/plantdoc_001022.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantdoc,wild,Tomato leaf mosaic virus,tomato,0.9224928,320,320,True
+val/tomato__mosaic_virus/plantdoc_001036.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantdoc,wild,Tomato leaf mosaic virus,tomato,0.9323151,382,512,True
+val/tomato__mosaic_virus/plantdoc_001040.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantdoc,wild,Tomato leaf mosaic virus,tomato,0.9205053,320,512,True
+val/tomato__mosaic_virus/plantdoc_001042.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantdoc,wild,Tomato leaf mosaic virus,tomato,0.898733,386,263,True
+val/strawberry__healthy/plantdoc_001053.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.9274298,450,394,True
+val/strawberry__healthy/plantdoc_001062.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.86902535,512,377,True
+val/strawberry__healthy/plantdoc_001063.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.85515386,512,402,True
+val/strawberry__healthy/plantdoc_001064.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.9066412,512,399,True
+val/strawberry__healthy/plantdoc_001071.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.9128607,512,442,True
+val/tomato__mosaic_virus/plantdoc_001072.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantdoc,wild,Tomato leaf mosaic virus,tomato,0.9296341,384,512,True
+val/strawberry__healthy/plantdoc_001084.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.92798156,512,384,True
+val/strawberry__healthy/plantdoc_001093.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.899144,512,341,True
+val/strawberry__healthy/plantdoc_001094.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.8962369,512,512,True
+val/strawberry__healthy/plantdoc_001117.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.35954767,512,367,True
+val/strawberry__healthy/plantdoc_001122.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.9274261,512,343,True
+val/strawberry__healthy/plantdoc_001124.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.90671116,450,380,True
+val/strawberry__healthy/plantdoc_001129.jpg,val,strawberry,healthy,strawberry__healthy,plantdoc,wild,Strawberry leaf,strawberry,0.9276447,512,384,True
+val/raspberry__healthy/plantdoc_001155.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.85840726,342,512,True
+val/raspberry__healthy/plantdoc_001161.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.9046982,512,384,True
+val/raspberry__healthy/plantdoc_001194.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.8870964,512,384,True
+val/raspberry__healthy/plantdoc_001204.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.6233125,479,512,True
+val/raspberry__healthy/plantdoc_001218.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.9398733,400,335,True
+val/raspberry__healthy/plantdoc_001229.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.7458549,512,371,True
+val/corn__gray_leaf_spot/plantdoc_001243.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantdoc,wild,Corn Gray leaf spot,corn,0.92827207,400,487,True
+val/corn__gray_leaf_spot/plantdoc_001254.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantdoc,wild,Corn Gray leaf spot,corn,0.91979617,512,228,True
+val/raspberry__healthy/plantdoc_001255.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.8584017,512,429,True
+val/raspberry__healthy/plantdoc_001265.jpg,val,raspberry,healthy,raspberry__healthy,plantdoc,wild,Raspberry leaf,raspberry,0.68811774,512,333,True
+val/corn__gray_leaf_spot/plantdoc_001284.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantdoc,wild,Corn Gray leaf spot,corn,0.7559983,512,358,True
+val/corn__gray_leaf_spot/plantdoc_001291.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantdoc,wild,Corn Gray leaf spot,corn,0.83264476,512,288,True
+val/corn__gray_leaf_spot/plantdoc_001295.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantdoc,wild,Corn Gray leaf spot,corn,0.9031559,350,299,True
+val/tomato__late_blight/plantdoc_001305.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.8972353,486,512,True
+val/tomato__late_blight/plantdoc_001322.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.9168216,512,384,True
+val/corn__gray_leaf_spot/plantdoc_001326.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantdoc,wild,Corn Gray leaf spot,corn,0.91361415,512,355,True
+val/tomato__late_blight/plantdoc_001335.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.85526323,512,384,True
+val/tomato__late_blight/plantdoc_001339.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,potato,0.7766454,250,249,False
+val/tomato__late_blight/plantdoc_001340.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.9356388,374,512,True
+val/tomato__late_blight/plantdoc_001349.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.9417317,512,476,True
+val/tomato__late_blight/plantdoc_001358.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.6100881,512,384,True
+val/tomato__late_blight/plantdoc_001359.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.9355312,400,258,True
+val/tomato__late_blight/plantdoc_001366.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,potato,0.7547158,512,366,False
+val/tomato__late_blight/plantdoc_001383.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.93152326,384,512,True
+val/tomato__late_blight/plantdoc_001386.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.6646468,512,384,True
+val/tomato__late_blight/plantdoc_001389.jpg,val,tomato,late_blight,tomato__late_blight,plantdoc,wild,Tomato leaf late blight,tomato,0.92429376,512,399,True
+val/corn__northern_leaf_blight/plantdoc_001419.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.88869095,350,254,True
+val/corn__northern_leaf_blight/plantdoc_001432.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.9196972,512,226,True
+val/corn__northern_leaf_blight/plantdoc_001451.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.90798146,512,384,True
+val/corn__northern_leaf_blight/plantdoc_001487.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.9017568,300,188,True
+val/corn__northern_leaf_blight/plantdoc_001488.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.88721263,494,512,True
+val/corn__northern_leaf_blight/plantdoc_001503.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.8774653,259,308,True
+val/corn__northern_leaf_blight/plantdoc_001514.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.9364284,288,512,True
+val/corn__northern_leaf_blight/plantdoc_001519.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.91311496,290,358,True
+val/corn__northern_leaf_blight/plantdoc_001521.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.912302,512,288,True
+val/corn__northern_leaf_blight/plantdoc_001524.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.91923934,288,512,True
+val/corn__northern_leaf_blight/plantdoc_001545.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.8998274,512,288,True
+val/potato__late_blight/plantdoc_001556.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,potato,0.8705234,460,276,True
+val/potato__late_blight/plantdoc_001568.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,potato,0.9187407,327,512,True
+val/corn__northern_leaf_blight/plantdoc_001572.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.91863656,288,512,True
+val/corn__northern_leaf_blight/plantdoc_001578.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantdoc,wild,Corn leaf blight,corn,0.9019467,200,383,True
+val/potato__late_blight/plantdoc_001595.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,potato,0.9164468,512,340,True
+val/potato__late_blight/plantdoc_001602.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,potato,0.9034599,480,320,True
+val/potato__late_blight/plantdoc_001607.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,tomato,0.90882504,512,342,False
+val/potato__late_blight/plantdoc_001646.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,potato,0.9179035,455,512,True
+val/apple__healthy/plantdoc_001657.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,strawberry,0.44494516,512,353,False
+val/potato__late_blight/plantdoc_001665.jpg,val,potato,late_blight,potato__late_blight,plantdoc,wild,Potato leaf late blight,tomato,0.87420046,512,341,False
+val/apple__healthy/plantdoc_001668.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.24847049,512,370,True
+val/apple__healthy/plantdoc_001669.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.9437655,450,380,True
+val/apple__healthy/plantdoc_001685.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.6735465,450,387,True
+val/apple__healthy/plantdoc_001702.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.8982008,512,512,True
+val/apple__healthy/plantdoc_001703.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.8420986,400,512,True
+val/apple__healthy/plantdoc_001704.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.9572687,416,512,True
+val/apple__healthy/plantdoc_001715.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.89159644,508,512,True
+val/apple__healthy/plantdoc_001723.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.4457408,512,481,True
+val/apple__healthy/plantdoc_001724.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.928627,512,381,True
+val/apple__healthy/plantdoc_001727.jpg,val,apple,healthy,apple__healthy,plantdoc,wild,Apple leaf,apple,0.93711495,512,365,True
+val/tomato__healthy/plantdoc_001748.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,soybean,0.833164,512,384,False
+val/tomato__healthy/plantdoc_001765.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.9089283,512,384,True
+val/tomato__healthy/plantdoc_001766.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.92504513,512,384,True
+val/tomato__healthy/plantdoc_001767.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.47257143,382,512,True
+val/tomato__healthy/plantdoc_001772.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.8834661,302,512,True
+val/tomato__healthy/plantdoc_001773.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,soybean,0.8186271,512,384,False
+val/peach__healthy/plantdoc_001778.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.92940325,512,499,True
+val/tomato__healthy/plantdoc_001785.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.87493396,512,384,True
+val/tomato__healthy/plantdoc_001786.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.943616,512,388,True
+val/tomato__healthy/plantdoc_001799.jpg,val,tomato,healthy,tomato__healthy,plantdoc,wild,Tomato leaf,tomato,0.9283116,512,377,True
+val/peach__healthy/plantdoc_001818.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.9549206,512,498,True
+val/peach__healthy/plantdoc_001819.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.92281824,512,441,True
+val/peach__healthy/plantdoc_001821.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.9183616,384,512,True
+val/peach__healthy/plantdoc_001827.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.966393,450,470,True
+val/peach__healthy/plantdoc_001832.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.9753136,512,341,True
+val/peach__healthy/plantdoc_001833.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.9183272,489,512,True
+val/peach__healthy/plantdoc_001860.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.86848444,512,387,True
+val/peach__healthy/plantdoc_001870.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.9325795,450,470,True
+val/apple__scab/plantdoc_001877.jpg,val,apple,scab,apple__scab,plantdoc,wild,Apple Scab Leaf,apple,0.9353286,512,384,True
+val/apple__scab/plantdoc_001878.jpg,val,apple,scab,apple__scab,plantdoc,wild,Apple Scab Leaf,apple,0.9054186,512,384,True
+val/peach__healthy/plantdoc_001881.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.91189015,512,366,True
+val/peach__healthy/plantdoc_001904.jpg,val,peach,healthy,peach__healthy,plantdoc,wild,Peach leaf,peach,0.957117,450,470,True
+val/apple__scab/plantdoc_001912.jpg,val,apple,scab,apple__scab,plantdoc,wild,Apple Scab Leaf,apple,0.9095417,512,493,True
+val/apple__scab/plantdoc_001939.jpg,val,apple,scab,apple__scab,plantdoc,wild,Apple Scab Leaf,apple,0.8917421,512,461,True
+val/apple__scab/plantdoc_001967.jpg,val,apple,scab,apple__scab,plantdoc,wild,Apple Scab Leaf,apple,0.83006024,512,221,True
+val/tomato__bacterial_spot/plantdoc_001982.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,tomato,0.92337066,288,195,True
+val/tomato__bacterial_spot/plantdoc_002010.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,tomato,0.8386476,512,355,True
+val/tomato__bacterial_spot/plantdoc_002019.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,tomato,0.85686517,512,232,True
+val/tomato__bacterial_spot/plantdoc_002028.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,tomato,0.9001566,322,268,True
+val/tomato__bacterial_spot/plantdoc_002035.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,bell_pepper,0.5575237,512,361,False
+val/tomato__bacterial_spot/plantdoc_002044.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,tomato,0.8809691,326,196,True
+val/tomato__early_blight/plantdoc_002074.jpg,val,tomato,early_blight,tomato__early_blight,plantdoc,wild,Tomato Early blight leaf,tomato,0.87077165,399,512,True
+val/tomato__bacterial_spot/plantdoc_002080.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantdoc,wild,Tomato leaf bacterial spot,tomato,0.91522765,512,385,True
+val/tomato__early_blight/plantdoc_002099.jpg,val,tomato,early_blight,tomato__early_blight,plantdoc,wild,Tomato Early blight leaf,tomato,0.9306499,275,206,True
+val/tomato__early_blight/plantdoc_002120.jpg,val,tomato,early_blight,tomato__early_blight,plantdoc,wild,Tomato Early blight leaf,tomato,0.91243666,236,314,True
+val/tomato__early_blight/plantdoc_002146.jpg,val,tomato,early_blight,tomato__early_blight,plantdoc,wild,Tomato Early blight leaf,tomato,0.948817,250,301,True
+val/tomato__early_blight/plantdoc_002150.jpg,val,tomato,early_blight,tomato__early_blight,plantdoc,wild,Tomato Early blight leaf,tomato,0.9320017,512,342,True
+val/grape__black_rot/plantdoc_002154.jpg,val,grape,black_rot,grape__black_rot,plantdoc,wild,grape leaf black rot,grape,0.8946606,512,384,True
+val/grape__black_rot/plantdoc_002156.jpg,val,grape,black_rot,grape__black_rot,plantdoc,wild,grape leaf black rot,grape,0.96342367,512,322,True
+val/grape__black_rot/plantdoc_002167.jpg,val,grape,black_rot,grape__black_rot,plantdoc,wild,grape leaf black rot,grape,0.75806534,512,282,True
+val/grape__black_rot/plantdoc_002184.jpg,val,grape,black_rot,grape__black_rot,plantdoc,wild,grape leaf black rot,grape,0.92601144,512,341,True
+val/grape__black_rot/plantdoc_002209.jpg,val,grape,black_rot,grape__black_rot,plantdoc,wild,grape leaf black rot,grape,0.9521961,383,512,True
+val/bell_pepper__bacterial_spot/plantdoc_002215.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantdoc,wild,Bell_pepper leaf spot,bell_pepper,0.8932019,512,342,True
+val/bell_pepper__bacterial_spot/plantdoc_002216.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantdoc,wild,Bell_pepper leaf spot,apple,0.8024786,512,384,False
+val/bell_pepper__bacterial_spot/plantdoc_002223.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantdoc,wild,Bell_pepper leaf spot,bell_pepper,0.94145566,512,384,True
+val/bell_pepper__bacterial_spot/plantdoc_002230.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantdoc,wild,Bell_pepper leaf spot,tomato,0.810931,512,384,False
+val/bell_pepper__bacterial_spot/plantdoc_002245.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantdoc,wild,Bell_pepper leaf spot,tomato,0.9288241,512,384,False
+val/bell_pepper__bacterial_spot/plantdoc_002246.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantdoc,wild,Bell_pepper leaf spot,bell_pepper,0.8562493,512,384,True
+val/apple__cedar_apple_rust/plantdoc_002264.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.9066862,432,512,True
+val/apple__cedar_apple_rust/plantdoc_002266.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.91563463,360,360,True
+val/apple__cedar_apple_rust/plantdoc_002271.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.88578624,200,150,True
+val/apple__cedar_apple_rust/plantdoc_002275.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.9181362,512,403,True
+val/apple__cedar_apple_rust/plantdoc_002298.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.9402554,512,384,True
+val/apple__cedar_apple_rust/plantdoc_002307.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.916232,512,384,True
+val/apple__cedar_apple_rust/plantdoc_002310.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.9725709,512,350,True
+val/bell_pepper__healthy/plantdoc_002320.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantdoc,wild,Bell_pepper leaf,bell_pepper,0.7974813,319,512,True
+val/apple__cedar_apple_rust/plantdoc_002325.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantdoc,wild,Apple rust leaf,apple,0.88359034,512,377,True
+val/bell_pepper__healthy/plantdoc_002346.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantdoc,wild,Bell_pepper leaf,bell_pepper,0.93911964,512,430,True
+val/bell_pepper__healthy/plantdoc_002352.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantdoc,wild,Bell_pepper leaf,bell_pepper,0.8260839,512,342,True
+val/bell_pepper__healthy/plantdoc_002365.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantdoc,wild,Bell_pepper leaf,bell_pepper,0.73102087,341,512,True
+val/bell_pepper__healthy/plantdoc_002373.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantdoc,wild,Bell_pepper leaf,bell_pepper,0.9634768,384,512,True
+val/tomato__septoria_leaf_spot/plantdoc_002378.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.9342506,512,232,True
+val/tomato__septoria_leaf_spot/plantdoc_002382.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.92161036,512,512,True
+val/tomato__septoria_leaf_spot/plantdoc_002391.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.9188349,199,340,True
+val/tomato__septoria_leaf_spot/plantdoc_002420.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.9179305,500,384,True
+val/tomato__septoria_leaf_spot/plantdoc_002422.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.93950784,384,512,True
+val/tomato__late_blight/plantwild_040744.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.920167,512,272,True
+val/tomato__late_blight/plantwild_040748.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,potato,0.66600066,332,149,False
+val/tomato__late_blight/plantwild_040759.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9308531,512,358,True
+val/tomato__late_blight/plantwild_040779.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9263584,384,512,True
+val/tomato__late_blight/plantwild_040781.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,potato,0.5805106,480,320,False
+val/tomato__late_blight/plantwild_040797.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,potato,0.9155757,151,97,False
+val/tomato__late_blight/plantwild_040820.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9481567,512,374,True
+val/tomato__late_blight/plantwild_040822.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,potato,0.80950904,187,314,False
+val/tomato__late_blight/plantwild_040838.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9281757,384,512,True
+val/tomato__late_blight/plantwild_040844.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,potato,0.7595285,512,341,False
+val/tomato__late_blight/plantwild_040862.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9589097,512,384,True
+val/tomato__late_blight/plantwild_040873.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9187319,512,341,True
+val/tomato__late_blight/plantwild_040877.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.93017167,512,384,True
+val/tomato__late_blight/plantwild_040903.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.67037845,497,323,True
+val/tomato__late_blight/plantwild_040911.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,apple,0.6174891,320,240,False
+val/tomato__late_blight/plantwild_040921.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9038661,512,324,True
+val/tomato__late_blight/plantwild_040936.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.8990874,220,165,True
+val/tomato__late_blight/plantwild_040939.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9452805,288,512,True
+val/tomato__late_blight/plantwild_040953.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9330513,400,296,True
+val/tomato__late_blight/plantwild_040963.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.86794883,512,355,True
+val/tomato__late_blight/plantwild_040984.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.9112949,384,512,True
+val/tomato__late_blight/plantwild_040993.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.88144964,496,445,True
+val/tomato__late_blight/plantwild_040997.jpg,val,tomato,late_blight,tomato__late_blight,plantwild,wild,tomato late blight,tomato,0.91955686,476,357,True
+val/tomato__leaf_mold/plantwild_041008.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9133433,283,214,True
+val/tomato__leaf_mold/plantwild_041019.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.6957796,256,175,True
+val/tomato__leaf_mold/plantwild_041026.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9301467,389,292,True
+val/tomato__leaf_mold/plantwild_041029.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.6025095,190,125,True
+val/tomato__leaf_mold/plantwild_041037.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9096937,512,281,True
+val/tomato__leaf_mold/plantwild_041041.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9389151,384,512,True
+val/tomato__leaf_mold/plantwild_041047.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.92411786,512,331,True
+val/tomato__leaf_mold/plantwild_041051.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.92760986,384,512,True
+val/tomato__leaf_mold/plantwild_041073.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9319575,512,375,True
+val/tomato__leaf_mold/plantwild_041076.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.5439695,512,354,True
+val/tomato__leaf_mold/plantwild_041081.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.65429395,512,343,True
+val/tomato__leaf_mold/plantwild_041083.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.94557285,400,300,True
+val/tomato__leaf_mold/plantwild_041105.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.790616,195,157,True
+val/tomato__leaf_mold/plantwild_041111.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.8644636,374,512,True
+val/tomato__leaf_mold/plantwild_041115.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.8993527,512,288,True
+val/tomato__leaf_mold/plantwild_041117.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9269501,384,512,True
+val/tomato__leaf_mold/plantwild_041129.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9068716,512,404,True
+val/tomato__leaf_mold/plantwild_041146.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9019017,512,384,True
+val/tomato__leaf_mold/plantwild_041148.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,squash,0.7038799,512,289,False
+val/tomato__leaf_mold/plantwild_041150.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9220488,512,382,True
+val/tomato__leaf_mold/plantwild_041162.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.91745883,512,288,True
+val/tomato__leaf_mold/plantwild_041164.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.9261187,384,512,True
+val/tomato__leaf_mold/plantwild_041167.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.82885635,295,213,True
+val/tomato__leaf_mold/plantwild_041185.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.8962116,512,342,True
+val/tomato__leaf_mold/plantwild_041191.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.792533,512,384,True
+val/tomato__leaf_mold/plantwild_041201.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.92974,512,410,True
+val/tomato__leaf_mold/plantwild_041216.jpg,val,tomato,leaf_mold,tomato__leaf_mold,plantwild,wild,tomato leaf mold,tomato,0.91221,512,205,True
+val/bell_pepper__bacterial_spot/plantwild_041229.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.9259365,512,356,True
+val/bell_pepper__bacterial_spot/plantwild_041231.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.9358115,512,301,True
+val/bell_pepper__bacterial_spot/plantwild_041233.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.5023695,512,342,True
+val/bell_pepper__bacterial_spot/plantwild_041239.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.9551455,512,342,True
+val/bell_pepper__bacterial_spot/plantwild_041243.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.91799015,384,512,True
+val/bell_pepper__bacterial_spot/plantwild_041245.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.8416263,512,341,True
+val/bell_pepper__bacterial_spot/plantwild_041256.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,tomato,0.8374151,341,512,False
+val/bell_pepper__bacterial_spot/plantwild_041259.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.6157678,380,512,True
+val/bell_pepper__bacterial_spot/plantwild_041264.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.9230859,512,384,True
+val/bell_pepper__bacterial_spot/plantwild_041269.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,apple,0.6824767,76,184,False
+val/bell_pepper__bacterial_spot/plantwild_041272.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.8940682,365,512,True
+val/bell_pepper__bacterial_spot/plantwild_041276.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,soybean,0.45823744,384,512,False
+val/bell_pepper__bacterial_spot/plantwild_041279.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,potato,0.44985548,500,310,False
+val/bell_pepper__bacterial_spot/plantwild_041283.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,tomato,0.8074928,512,180,False
+val/bell_pepper__bacterial_spot/plantwild_041284.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.80777377,384,512,True
+val/bell_pepper__bacterial_spot/plantwild_041294.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.5757876,512,387,True
+val/bell_pepper__bacterial_spot/plantwild_041298.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,tomato,0.32753843,512,384,False
+val/bell_pepper__bacterial_spot/plantwild_041307.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.43822414,384,512,True
+val/bell_pepper__bacterial_spot/plantwild_041312.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.42998883,414,307,True
+val/bell_pepper__bacterial_spot/plantwild_041335.jpg,val,bell_pepper,bacterial_spot,bell_pepper__bacterial_spot,plantwild,wild,bell pepper leaf spot,bell_pepper,0.51217663,357,512,True
+val/corn__northern_leaf_blight/plantwild_041365.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.8752272,512,384,True
+val/corn__northern_leaf_blight/plantwild_041376.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.91945386,384,512,True
+val/corn__northern_leaf_blight/plantwild_041400.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.9209464,170,286,True
+val/corn__northern_leaf_blight/plantwild_041421.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.92339647,360,285,True
+val/corn__northern_leaf_blight/plantwild_041427.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.8836908,152,312,True
+val/corn__northern_leaf_blight/plantwild_041451.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.9281836,381,512,True
+val/corn__northern_leaf_blight/plantwild_041457.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.9166407,512,371,True
+val/corn__northern_leaf_blight/plantwild_041461.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.9116561,380,512,True
+val/corn__northern_leaf_blight/plantwild_041466.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.91329974,255,512,True
+val/corn__northern_leaf_blight/plantwild_041476.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.9145444,512,324,True
+val/corn__northern_leaf_blight/plantwild_041490.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.92986387,384,512,True
+val/corn__northern_leaf_blight/plantwild_041513.jpg,val,corn,northern_leaf_blight,corn__northern_leaf_blight,plantwild,wild,corn northern leaf blight,corn,0.9171152,379,512,True
+val/cherry__healthy/plantwild_041559.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.89825934,488,300,True
+val/cherry__healthy/plantwild_041566.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,apple,0.34919402,512,512,False
+val/cherry__healthy/plantwild_041584.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.95843816,512,338,True
+val/cherry__healthy/plantwild_041592.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.92941356,512,384,True
+val/cherry__healthy/plantwild_041607.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.39669138,300,300,True
+val/cherry__healthy/plantwild_041639.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,apple,0.90607584,512,447,False
+val/cherry__healthy/plantwild_041647.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.95879143,512,512,True
+val/cherry__healthy/plantwild_041649.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.9324796,512,369,True
+val/cherry__healthy/plantwild_041675.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.27154812,448,300,True
+val/cherry__healthy/plantwild_041710.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.9757186,439,512,True
+val/cherry__healthy/plantwild_041712.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.9261348,512,342,True
+val/cherry__healthy/plantwild_041739.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,tomato,0.3374157,285,380,False
+val/cherry__healthy/plantwild_041745.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.88962543,512,512,True
+val/cherry__healthy/plantwild_041756.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,apple,0.83388,512,341,False
+val/cherry__healthy/plantwild_041763.jpg,val,cherry,healthy,cherry__healthy,plantwild,wild,cherry leaf,cherry,0.8946275,290,512,True
+val/tomato__septoria_leaf_spot/plantwild_041769.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.91695833,337,500,True
+val/tomato__septoria_leaf_spot/plantwild_041770.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.8871161,300,305,True
+val/tomato__septoria_leaf_spot/plantwild_041821.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9310669,512,384,True
+val/tomato__septoria_leaf_spot/plantwild_041825.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.89888096,249,512,True
+val/tomato__septoria_leaf_spot/plantwild_041834.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9208522,500,310,True
+val/tomato__septoria_leaf_spot/plantwild_041837.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.7859522,512,269,True
+val/tomato__septoria_leaf_spot/plantwild_041841.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.914967,271,237,True
+val/tomato__septoria_leaf_spot/plantwild_041842.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9058373,313,336,True
+val/tomato__septoria_leaf_spot/plantwild_041847.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,corn,0.7347241,512,341,False
+val/tomato__septoria_leaf_spot/plantwild_041862.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.8946204,384,512,True
+val/tomato__septoria_leaf_spot/plantwild_041870.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.89492166,512,205,True
+val/tomato__septoria_leaf_spot/plantwild_041881.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9516744,512,288,True
+val/tomato__septoria_leaf_spot/plantwild_041885.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,grape,0.6189633,251,209,False
+val/tomato__septoria_leaf_spot/plantwild_041891.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.8867506,512,291,True
+val/tomato__septoria_leaf_spot/plantwild_041902.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.8624682,400,320,True
+val/tomato__septoria_leaf_spot/plantwild_041908.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.91163456,512,289,True
+val/tomato__septoria_leaf_spot/plantwild_041911.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9109896,302,512,True
+val/tomato__septoria_leaf_spot/plantwild_041923.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.8974475,512,384,True
+val/tomato__septoria_leaf_spot/plantwild_041924.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9317908,165,244,True
+val/tomato__septoria_leaf_spot/plantwild_041938.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.4137275,207,134,True
+val/tomato__septoria_leaf_spot/plantwild_041962.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.59936863,512,341,True
+val/potato__early_blight/plantwild_041965.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.78118473,512,377,True
+val/tomato__septoria_leaf_spot/plantwild_041968.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,apple,0.85157263,512,340,False
+val/tomato__septoria_leaf_spot/plantwild_041970.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.9091158,512,362,True
+val/tomato__septoria_leaf_spot/plantwild_041975.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantwild,wild,tomato septoria leaf spot,tomato,0.7942029,360,360,True
+val/potato__early_blight/plantwild_041988.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.9392844,127,132,True
+val/potato__early_blight/plantwild_042001.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,tomato,0.8992597,500,500,False
+val/potato__early_blight/plantwild_042013.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.9112364,512,288,True
+val/potato__early_blight/plantwild_042021.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.91656697,512,472,True
+val/potato__early_blight/plantwild_042031.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.9148272,512,384,True
+val/potato__early_blight/plantwild_042039.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.9180455,512,324,True
+val/potato__early_blight/plantwild_042046.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,tomato,0.45748696,512,376,False
+val/potato__early_blight/plantwild_042054.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.92356056,512,373,True
+val/potato__early_blight/plantwild_042060.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.5210514,384,512,True
+val/potato__early_blight/plantwild_042073.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.93070054,512,393,True
+val/potato__early_blight/plantwild_042075.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.68398756,218,169,True
+val/potato__early_blight/plantwild_042081.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.9038049,215,375,True
+val/potato__early_blight/plantwild_042087.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.8556003,512,384,True
+val/potato__early_blight/plantwild_042099.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.90135884,149,146,True
+val/potato__early_blight/plantwild_042103.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.66188204,512,247,True
+val/potato__early_blight/plantwild_042123.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.8934941,512,384,True
+val/potato__early_blight/plantwild_042128.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.8444672,303,512,True
+val/potato__early_blight/plantwild_042130.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.9053961,301,512,True
+val/squash__powdery_mildew/plantwild_042136.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.91759086,480,319,True
+val/squash__powdery_mildew/plantwild_042144.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9252503,341,512,True
+val/potato__early_blight/plantwild_042150.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.94168127,512,434,True
+val/potato__early_blight/plantwild_042152.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.92815167,189,180,True
+val/potato__early_blight/plantwild_042158.jpg,val,potato,early_blight,potato__early_blight,plantwild,wild,potato early blight,potato,0.8765792,512,348,True
+val/squash__powdery_mildew/plantwild_042164.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9121815,512,456,True
+val/squash__powdery_mildew/plantwild_042189.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9002989,512,324,True
+val/squash__powdery_mildew/plantwild_042201.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.8936276,512,384,True
+val/squash__powdery_mildew/plantwild_042213.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9424239,512,341,True
+val/squash__powdery_mildew/plantwild_042219.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.64787173,500,375,True
+val/squash__powdery_mildew/plantwild_042231.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9181901,512,341,True
+val/squash__powdery_mildew/plantwild_042237.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.90743446,384,512,True
+val/squash__powdery_mildew/plantwild_042241.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.8897855,384,512,True
+val/squash__powdery_mildew/plantwild_042260.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9071266,512,388,True
+val/squash__powdery_mildew/plantwild_042273.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.93874276,512,341,True
+val/squash__powdery_mildew/plantwild_042306.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9330983,448,336,True
+val/squash__powdery_mildew/plantwild_042322.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.81689036,512,329,True
+val/squash__powdery_mildew/plantwild_042327.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.93226707,512,375,True
+val/squash__powdery_mildew/plantwild_042329.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.8730431,384,512,True
+val/squash__powdery_mildew/plantwild_042330.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9030734,512,384,True
+val/squash__powdery_mildew/plantwild_042337.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.90771204,512,285,True
+val/squash__powdery_mildew/plantwild_042340.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.6903346,512,424,True
+val/squash__powdery_mildew/plantwild_042354.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9153428,512,370,True
+val/squash__powdery_mildew/plantwild_042388.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.94146746,512,384,True
+val/squash__powdery_mildew/plantwild_042396.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9224159,512,256,True
+val/squash__powdery_mildew/plantwild_042398.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.904032,512,369,True
+val/squash__powdery_mildew/plantwild_042401.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.8734196,512,218,True
+val/grape__healthy/plantwild_042407.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.8395407,350,350,True
+val/grape__healthy/plantwild_042417.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.74516195,512,456,True
+val/squash__powdery_mildew/plantwild_042427.jpg,val,squash,powdery_mildew,squash__powdery_mildew,plantwild,wild,squash powdery mildew,squash,0.9492112,512,384,True
+val/grape__healthy/plantwild_042434.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.90740776,212,300,True
+val/grape__healthy/plantwild_042437.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,apple,0.56960964,233,512,False
+val/grape__healthy/plantwild_042446.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.8681999,300,300,True
+val/grape__healthy/plantwild_042474.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.74466807,384,512,True
+val/grape__healthy/plantwild_042475.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.8388738,512,200,True
+val/grape__healthy/plantwild_042500.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.68698996,220,220,True
+val/grape__healthy/plantwild_042544.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.7656065,195,512,True
+val/grape__healthy/plantwild_042546.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.82444406,500,500,True
+val/grape__healthy/plantwild_042548.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.8530055,512,340,True
+val/grape__healthy/plantwild_042552.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.92180854,512,384,True
+val/grape__healthy/plantwild_042569.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.90309274,299,450,True
+val/grape__healthy/plantwild_042576.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,apple,0.64015484,341,512,False
+val/grape__healthy/plantwild_042586.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,peach,0.86319995,512,342,False
+val/strawberry__healthy/plantwild_042605.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.9235609,450,300,True
+val/grape__healthy/plantwild_042616.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.9170604,287,512,True
+val/grape__healthy/plantwild_042620.jpg,val,grape,healthy,grape__healthy,plantwild,wild,grape leaf,grape,0.91865146,512,340,True
+val/strawberry__healthy/plantwild_042621.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.9306249,512,422,True
+val/strawberry__healthy/plantwild_042631.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.6613145,512,384,True
+val/strawberry__healthy/plantwild_042656.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.8804038,327,250,True
+val/strawberry__healthy/plantwild_042676.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.9126663,512,384,True
+val/strawberry__healthy/plantwild_042677.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.9264466,512,255,True
+val/strawberry__healthy/plantwild_042690.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.93300325,339,509,True
+val/strawberry__healthy/plantwild_042691.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.8272155,384,512,True
+val/strawberry__healthy/plantwild_042692.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.74431527,512,342,True
+val/strawberry__healthy/plantwild_042697.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.88279206,512,341,True
+val/strawberry__healthy/plantwild_042728.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.8830096,512,384,True
+val/strawberry__healthy/plantwild_042729.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.9416327,512,341,True
+val/strawberry__healthy/plantwild_042766.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.9306932,512,418,True
+val/strawberry__healthy/plantwild_042769.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,strawberry,0.7127608,512,293,True
+val/strawberry__healthy/plantwild_042772.jpg,val,strawberry,healthy,strawberry__healthy,plantwild,wild,strawberry leaf,blueberry,0.28719836,512,341,False
+val/tomato__healthy/plantwild_042813.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.93645495,512,341,True
+val/tomato__healthy/plantwild_042833.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,soybean,0.72167856,512,371,False
+val/tomato__healthy/plantwild_042840.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.8430506,512,341,True
+val/tomato__healthy/plantwild_042841.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.45692053,341,512,True
+val/tomato__healthy/plantwild_042869.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.95680094,512,349,True
+val/tomato__healthy/plantwild_042892.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.90889436,512,341,True
+val/tomato__healthy/plantwild_042898.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.9004609,458,512,True
+val/tomato__healthy/plantwild_042904.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.944562,512,341,True
+val/tomato__healthy/plantwild_042909.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.90003633,384,512,True
+val/tomato__healthy/plantwild_042919.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.9088987,375,500,True
+val/tomato__healthy/plantwild_042923.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.9350864,512,339,True
+val/tomato__healthy/plantwild_042924.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.88913876,382,512,True
+val/tomato__healthy/plantwild_042932.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.89468914,289,512,True
+val/tomato__healthy/plantwild_042944.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.82422745,512,288,True
+val/tomato__healthy/plantwild_042956.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.910011,384,512,True
+val/tomato__healthy/plantwild_042964.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.62964046,384,512,True
+val/tomato__healthy/plantwild_042970.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.94584304,341,512,True
+val/tomato__healthy/plantwild_042998.jpg,val,tomato,healthy,tomato__healthy,plantwild,wild,tomato leaf,tomato,0.8769174,436,512,True
+val/tomato__bacterial_spot/plantwild_043025.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.7678028,512,384,True
+val/tomato__bacterial_spot/plantwild_043028.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.8388756,500,324,True
+val/tomato__bacterial_spot/plantwild_043053.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.88394725,384,512,True
+val/tomato__bacterial_spot/plantwild_043079.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.85165036,230,512,True
+val/tomato__bacterial_spot/plantwild_043092.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.83949834,512,341,True
+val/tomato__bacterial_spot/plantwild_043124.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.91563755,384,512,True
+val/tomato__bacterial_spot/plantwild_043140.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.4807673,512,419,True
+val/tomato__bacterial_spot/plantwild_043148.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.90166706,512,384,True
+val/tomato__bacterial_spot/plantwild_043154.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.89896584,315,236,True
+val/tomato__bacterial_spot/plantwild_043164.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.84277964,384,512,True
+val/tomato__bacterial_spot/plantwild_043211.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.9032306,493,301,True
+val/tomato__bacterial_spot/plantwild_043217.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,potato,0.6430069,126,131,False
+val/tomato__bacterial_spot/plantwild_043220.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.8702169,400,371,True
+val/tomato__bacterial_spot/plantwild_043234.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.9147992,500,338,True
+val/tomato__bacterial_spot/plantwild_043237.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,grape,0.87414485,380,250,False
+val/grape__black_rot/plantwild_043241.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,potato,0.53347343,384,512,False
+val/grape__black_rot/plantwild_043245.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.9209489,512,384,True
+val/grape__black_rot/plantwild_043250.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.4248793,470,353,True
+val/grape__black_rot/plantwild_043251.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.88558,512,322,True
+val/tomato__bacterial_spot/plantwild_043267.jpg,val,tomato,bacterial_spot,tomato__bacterial_spot,plantwild,wild,tomato bacterial leaf spot,tomato,0.6252908,500,329,True
+val/grape__black_rot/plantwild_043270.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,tomato,0.8184547,512,378,False
+val/grape__black_rot/plantwild_043272.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.8750684,495,381,True
+val/grape__black_rot/plantwild_043299.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,tomato,0.76471496,512,384,False
+val/grape__black_rot/plantwild_043306.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.8314984,512,377,True
+val/grape__black_rot/plantwild_043310.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,tomato,0.873277,512,315,False
+val/grape__black_rot/plantwild_043314.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.89327174,512,370,True
+val/grape__black_rot/plantwild_043334.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.8478615,512,404,True
+val/grape__black_rot/plantwild_043338.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.911041,512,376,True
+val/grape__black_rot/plantwild_043355.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.87030935,350,263,True
+val/grape__black_rot/plantwild_043370.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.72675586,512,332,True
+val/grape__black_rot/plantwild_043371.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.7567403,512,384,True
+val/grape__black_rot/plantwild_043381.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.90262735,269,360,True
+val/grape__black_rot/plantwild_043401.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.9708601,151,118,True
+val/grape__black_rot/plantwild_043407.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.9248363,512,256,True
+val/grape__black_rot/plantwild_043418.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.906145,500,348,True
+val/grape__black_rot/plantwild_043423.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.8266143,320,213,True
+val/grape__black_rot/plantwild_043443.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.9417236,512,384,True
+val/grape__black_rot/plantwild_043450.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,apple,0.934887,512,341,False
+val/corn__common_rust/plantwild_043461.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.91950566,384,512,True
+val/grape__black_rot/plantwild_043476.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.88180727,512,496,True
+val/grape__black_rot/plantwild_043480.jpg,val,grape,black_rot,grape__black_rot,plantwild,wild,grape black rot,grape,0.91862,475,356,True
+val/corn__common_rust/plantwild_043484.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.92928135,310,512,True
+val/corn__common_rust/plantwild_043500.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.926322,512,338,True
+val/corn__common_rust/plantwild_043505.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.9273372,512,384,True
+val/corn__common_rust/plantwild_043508.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.929007,357,452,True
+val/corn__common_rust/plantwild_043536.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.90782017,512,384,True
+val/corn__common_rust/plantwild_043541.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.9230464,374,512,True
+val/corn__common_rust/plantwild_043550.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.9053488,512,370,True
+val/corn__common_rust/plantwild_043556.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.9163167,512,358,True
+val/corn__common_rust/plantwild_043560.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.92036146,327,512,True
+val/corn__common_rust/plantwild_043574.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.91323763,512,341,True
+val/corn__common_rust/plantwild_043589.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.9216462,512,366,True
+val/corn__common_rust/plantwild_043592.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.91687876,512,324,True
+val/corn__common_rust/plantwild_043595.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.90487826,360,285,True
+val/corn__common_rust/plantwild_043601.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.8780441,512,512,True
+val/corn__common_rust/plantwild_043610.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.91821194,512,341,True
+val/corn__common_rust/plantwild_043622.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.90764475,512,384,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043656.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9380602,512,418,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043663.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.8843961,184,137,True
+val/corn__common_rust/plantwild_043665.jpg,val,corn,common_rust,corn__common_rust,plantwild,wild,corn rust,corn,0.9238675,512,351,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043712.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9175874,384,512,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043722.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.93772465,512,285,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043733.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9240504,342,512,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043758.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9160077,330,250,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043763.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9202254,308,370,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043765.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.8700107,512,342,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043773.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.8596007,438,512,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043782.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9532453,512,285,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043796.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.90880716,247,307,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043797.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.90819955,442,512,True
+val/tomato__yellow_leaf_curl_virus/plantwild_043814.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.82653576,510,298,True
+val/bell_pepper__healthy/plantwild_043820.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,soybean,0.8022822,512,379,False
+val/tomato__yellow_leaf_curl_virus/plantwild_043828.jpg,val,tomato,yellow_leaf_curl_virus,tomato__yellow_leaf_curl_virus,plantwild,wild,tomato yellow leaf curl virus,tomato,0.9247336,512,384,True
+val/bell_pepper__healthy/plantwild_043837.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.95734346,500,500,True
+val/bell_pepper__healthy/plantwild_043839.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.90395963,512,512,True
+val/bell_pepper__healthy/plantwild_043859.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.775757,200,300,True
+val/bell_pepper__healthy/plantwild_043868.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.81909347,384,512,True
+val/bell_pepper__healthy/plantwild_043901.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.8821376,512,376,True
+val/bell_pepper__healthy/plantwild_043919.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.95852125,350,260,True
+val/bell_pepper__healthy/plantwild_043932.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.9370045,512,512,True
+val/bell_pepper__healthy/plantwild_043940.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.5047781,512,341,True
+val/bell_pepper__healthy/plantwild_043945.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,blueberry,0.43218198,512,325,False
+val/bell_pepper__healthy/plantwild_043947.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.9490708,383,512,True
+val/bell_pepper__healthy/plantwild_043961.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.7593789,500,360,True
+val/bell_pepper__healthy/plantwild_043991.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,tomato,0.48608828,512,330,False
+val/bell_pepper__healthy/plantwild_044021.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.91016906,512,341,True
+val/bell_pepper__healthy/plantwild_044024.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,bell_pepper,0.91488093,512,339,True
+val/bell_pepper__healthy/plantwild_044047.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,soybean,0.8373266,300,300,False
+val/bell_pepper__healthy/plantwild_044055.jpg,val,bell_pepper,healthy,bell_pepper__healthy,plantwild,wild,bell pepper leaf,apple,0.67416805,512,512,False
+val/tomato__mosaic_virus/plantwild_044061.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,squash,0.46588406,341,512,False
+val/tomato__mosaic_virus/plantwild_044072.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.92025113,352,288,True
+val/tomato__mosaic_virus/plantwild_044075.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.880158,439,512,True
+val/tomato__mosaic_virus/plantwild_044085.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.90306616,512,341,True
+val/tomato__mosaic_virus/plantwild_044098.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.8522585,320,240,True
+val/tomato__mosaic_virus/plantwild_044106.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,peach,0.31720188,384,512,False
+val/tomato__mosaic_virus/plantwild_044107.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.9171771,512,365,True
+val/tomato__mosaic_virus/plantwild_044110.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.9126137,512,418,True
+val/tomato__mosaic_virus/plantwild_044123.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.8957718,115,172,True
+val/tomato__mosaic_virus/plantwild_044134.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.90361315,512,418,True
+val/tomato__mosaic_virus/plantwild_044136.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.9283569,512,355,True
+val/tomato__mosaic_virus/plantwild_044142.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.9061089,419,500,True
+val/tomato__mosaic_virus/plantwild_044143.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.7822786,512,307,True
+val/tomato__mosaic_virus/plantwild_044163.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.8937851,174,243,True
+val/tomato__mosaic_virus/plantwild_044166.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.7999886,400,300,True
+val/tomato__mosaic_virus/plantwild_044184.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.8719963,292,288,True
+val/tomato__mosaic_virus/plantwild_044197.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.90398544,406,293,True
+val/tomato__mosaic_virus/plantwild_044204.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,potato,0.87400943,512,344,False
+val/tomato__mosaic_virus/plantwild_044208.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.91743386,512,294,True
+val/tomato__mosaic_virus/plantwild_044213.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.89935184,512,341,True
+val/apple__scab/plantwild_044219.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.93827623,321,512,True
+val/apple__scab/plantwild_044227.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.92024606,512,512,True
+val/tomato__mosaic_virus/plantwild_044235.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.93117696,379,512,True
+val/tomato__mosaic_virus/plantwild_044239.jpg,val,tomato,mosaic_virus,tomato__mosaic_virus,plantwild,wild,tomato mosaic virus,tomato,0.9342608,512,384,True
+val/apple__scab/plantwild_044266.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.92926985,512,331,True
+val/apple__scab/plantwild_044272.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.9221979,512,377,True
+val/apple__scab/plantwild_044306.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.9268054,512,341,True
+val/apple__scab/plantwild_044333.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.5712732,512,416,True
+val/apple__scab/plantwild_044342.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.6045233,384,512,True
+val/apple__scab/plantwild_044343.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.79478,512,382,True
+val/apple__scab/plantwild_044344.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.91290903,384,512,True
+val/apple__scab/plantwild_044345.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.84727407,206,423,True
+val/apple__scab/plantwild_044357.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.8861871,512,341,True
+val/apple__scab/plantwild_044359.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,peach,0.53604096,512,384,False
+val/apple__scab/plantwild_044374.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.9165983,480,270,True
+val/apple__scab/plantwild_044395.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.61856973,512,288,True
+val/apple__scab/plantwild_044401.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,cherry,0.37038067,512,449,False
+val/apple__scab/plantwild_044407.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.91562676,395,282,True
+val/apple__scab/plantwild_044409.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.90486306,512,341,True
+val/apple__scab/plantwild_044419.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.91565007,512,384,True
+val/apple__scab/plantwild_044424.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.6183229,512,384,True
+val/apple__scab/plantwild_044426.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,tomato,0.72373915,512,392,False
+val/apple__scab/plantwild_044434.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.7254028,512,341,True
+val/apple__scab/plantwild_044441.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.91105044,512,341,True
+val/apple__scab/plantwild_044452.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.9346199,384,512,True
+val/apple__scab/plantwild_044457.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.93584836,512,355,True
+val/apple__scab/plantwild_044466.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.7129244,512,512,True
+val/apple__scab/plantwild_044475.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.90349334,512,512,True
+val/apple__scab/plantwild_044479.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.63648367,210,136,True
+val/apple__scab/plantwild_044487.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.8238775,408,500,True
+val/apple__scab/plantwild_044498.jpg,val,apple,scab,apple__scab,plantwild,wild,apple scab,apple,0.9193261,169,300,True
+val/tomato__early_blight/plantwild_044541.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.866317,330,244,True
+val/tomato__early_blight/plantwild_044548.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,apple,0.31572792,512,308,False
+val/tomato__early_blight/plantwild_044549.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.90346265,512,384,True
+val/tomato__early_blight/plantwild_044562.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.81964475,512,418,True
+val/tomato__early_blight/plantwild_044563.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.5298967,283,350,True
+val/tomato__early_blight/plantwild_044567.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9081108,512,341,True
+val/tomato__early_blight/plantwild_044579.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9116668,512,370,True
+val/tomato__early_blight/plantwild_044634.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9339683,512,345,True
+val/tomato__early_blight/plantwild_044643.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9270499,359,512,True
+val/tomato__early_blight/plantwild_044645.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.95044345,350,232,True
+val/tomato__early_blight/plantwild_044657.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,potato,0.5398536,512,384,False
+val/tomato__early_blight/plantwild_044664.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.91046506,384,512,True
+val/tomato__early_blight/plantwild_044667.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.92505234,343,512,True
+val/tomato__early_blight/plantwild_044677.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.6094247,300,225,True
+val/tomato__early_blight/plantwild_044684.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,potato,0.7882849,512,341,False
+val/tomato__early_blight/plantwild_044687.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9214009,512,228,True
+val/tomato__early_blight/plantwild_044697.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9533799,512,318,True
+val/tomato__early_blight/plantwild_044698.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,potato,0.76716316,512,384,False
+val/tomato__early_blight/plantwild_044702.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.90185887,260,173,True
+val/tomato__early_blight/plantwild_044703.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9508732,512,288,True
+val/tomato__early_blight/plantwild_044704.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9545604,512,287,True
+val/tomato__early_blight/plantwild_044715.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.9253404,382,512,True
+val/tomato__early_blight/plantwild_044746.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.85754913,253,254,True
+val/tomato__early_blight/plantwild_044749.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.93917626,171,121,True
+val/tomato__early_blight/plantwild_044757.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,grape,0.58991086,512,359,False
+val/tomato__early_blight/plantwild_044760.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.939491,512,342,True
+val/tomato__early_blight/plantwild_044769.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.95020723,512,269,True
+val/apple__cedar_apple_rust/plantwild_044777.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.97559947,512,331,True
+val/tomato__early_blight/plantwild_044801.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.8902497,512,416,True
+val/tomato__early_blight/plantwild_044804.jpg,val,tomato,early_blight,tomato__early_blight,plantwild,wild,tomato early blight,tomato,0.8963229,512,285,True
+val/apple__cedar_apple_rust/plantwild_044815.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.8964794,512,384,True
+val/apple__cedar_apple_rust/plantwild_044828.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.6609604,512,346,True
+val/apple__cedar_apple_rust/plantwild_044858.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9439052,400,400,True
+val/apple__cedar_apple_rust/plantwild_044859.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.94279903,512,341,True
+val/apple__cedar_apple_rust/plantwild_044865.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9157882,512,340,True
+val/apple__cedar_apple_rust/plantwild_044887.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9252189,512,384,True
+val/apple__cedar_apple_rust/plantwild_044900.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9398746,512,221,True
+val/apple__cedar_apple_rust/plantwild_044902.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.91776186,288,512,True
+val/apple__cedar_apple_rust/plantwild_044904.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9274355,491,512,True
+val/apple__cedar_apple_rust/plantwild_044906.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9431081,384,512,True
+val/apple__cedar_apple_rust/plantwild_044916.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.89600915,500,310,True
+val/apple__cedar_apple_rust/plantwild_044924.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.6165192,512,384,True
+val/apple__cedar_apple_rust/plantwild_044928.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.8969255,512,341,True
+val/apple__cedar_apple_rust/plantwild_044933.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9146126,423,428,True
+val/apple__cedar_apple_rust/plantwild_044950.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.940018,512,342,True
+val/apple__cedar_apple_rust/plantwild_044960.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.93234426,512,384,True
+val/apple__cedar_apple_rust/plantwild_044969.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.6687761,512,341,True
+val/apple__cedar_apple_rust/plantwild_044970.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,tomato,0.64354855,257,219,False
+val/apple__cedar_apple_rust/plantwild_044974.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9052592,512,381,True
+val/apple__cedar_apple_rust/plantwild_044986.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.89924693,512,386,True
+val/apple__cedar_apple_rust/plantwild_044990.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.95728314,512,398,True
+val/apple__cedar_apple_rust/plantwild_044991.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.91888505,512,479,True
+val/apple__cedar_apple_rust/plantwild_044998.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.93667996,512,269,True
+val/apple__cedar_apple_rust/plantwild_045006.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.90825003,512,341,True
+val/apple__cedar_apple_rust/plantwild_045023.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.9154516,512,373,True
+val/apple__cedar_apple_rust/plantwild_045033.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.92532575,512,341,True
+val/apple__cedar_apple_rust/plantwild_045039.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.91760486,512,398,True
+val/apple__cedar_apple_rust/plantwild_045054.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.89615965,300,300,True
+val/apple__cedar_apple_rust/plantwild_045071.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.97196895,384,512,True
+val/apple__cedar_apple_rust/plantwild_045073.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.6423442,512,296,True
+val/apple__cedar_apple_rust/plantwild_045079.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.97405225,512,369,True
+val/apple__cedar_apple_rust/plantwild_045082.jpg,val,apple,cedar_apple_rust,apple__cedar_apple_rust,plantwild,wild,apple rust,apple,0.94156015,300,225,True
+val/raspberry__healthy/plantwild_045090.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.90861577,512,366,True
+val/raspberry__healthy/plantwild_045095.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9074852,512,402,True
+val/raspberry__healthy/plantwild_045101.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.88457817,512,512,True
+val/raspberry__healthy/plantwild_045119.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9332187,401,512,True
+val/raspberry__healthy/plantwild_045124.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,tomato,0.87696916,276,260,False
+val/raspberry__healthy/plantwild_045127.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.90379435,512,336,True
+val/raspberry__healthy/plantwild_045135.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9135545,388,512,True
+val/raspberry__healthy/plantwild_045138.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.89949584,512,355,True
+val/raspberry__healthy/plantwild_045157.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9121081,362,512,True
+val/raspberry__healthy/plantwild_045159.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9114346,512,341,True
+val/raspberry__healthy/plantwild_045161.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.89271605,512,499,True
+val/raspberry__healthy/plantwild_045190.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.39851582,512,340,True
+val/raspberry__healthy/plantwild_045234.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.93712324,512,366,True
+val/blueberry__healthy/plantwild_045248.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.93476164,512,458,True
+val/raspberry__healthy/plantwild_045258.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,apple,0.4475257,512,475,False
+val/raspberry__healthy/plantwild_045262.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9123313,512,331,True
+val/raspberry__healthy/plantwild_045267.jpg,val,raspberry,healthy,raspberry__healthy,plantwild,wild,raspberry leaf,raspberry,0.9224159,512,384,True
+val/blueberry__healthy/plantwild_045279.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9335631,512,341,True
+val/blueberry__healthy/plantwild_045281.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,apple,0.2985135,512,399,False
+val/blueberry__healthy/plantwild_045290.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9603294,512,467,True
+val/blueberry__healthy/plantwild_045301.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.3685491,240,180,True
+val/blueberry__healthy/plantwild_045309.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.8881472,512,384,True
+val/blueberry__healthy/plantwild_045316.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.8805648,512,341,True
+val/blueberry__healthy/plantwild_045317.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9399863,512,341,True
+val/blueberry__healthy/plantwild_045321.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.7745022,329,512,True
+val/blueberry__healthy/plantwild_045333.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.939859,512,341,True
+val/blueberry__healthy/plantwild_045357.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9311669,512,362,True
+val/blueberry__healthy/plantwild_045361.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9045152,512,341,True
+val/blueberry__healthy/plantwild_045370.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9307383,341,512,True
+val/blueberry__healthy/plantwild_045387.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.82546735,512,350,True
+val/blueberry__healthy/plantwild_045388.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.8963106,512,340,True
+val/blueberry__healthy/plantwild_045391.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9226783,409,300,True
+val/blueberry__healthy/plantwild_045415.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.901934,512,341,True
+val/blueberry__healthy/plantwild_045428.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.7574327,512,410,True
+val/blueberry__healthy/plantwild_045460.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9588154,512,428,True
+val/blueberry__healthy/plantwild_045464.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,apple,0.32266602,384,512,False
+val/blueberry__healthy/plantwild_045480.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.947638,512,362,True
+val/blueberry__healthy/plantwild_045488.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.90404934,512,341,True
+val/blueberry__healthy/plantwild_045493.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.48213217,384,512,True
+val/blueberry__healthy/plantwild_045494.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.8868478,512,384,True
+val/blueberry__healthy/plantwild_045499.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.91254133,399,442,True
+val/blueberry__healthy/plantwild_045500.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9009906,512,341,True
+val/blueberry__healthy/plantwild_045512.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.9175486,512,314,True
+val/corn__gray_leaf_spot/plantwild_045524.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.90770763,512,232,True
+val/blueberry__healthy/plantwild_045545.jpg,val,blueberry,healthy,blueberry__healthy,plantwild,wild,blueberry leaf,blueberry,0.94434595,500,428,True
+val/corn__gray_leaf_spot/plantwild_045556.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.90672815,113,315,True
+val/corn__gray_leaf_spot/plantwild_045558.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.8956419,224,156,True
+val/corn__gray_leaf_spot/plantwild_045568.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9116422,512,362,True
+val/corn__gray_leaf_spot/plantwild_045569.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9029014,480,360,True
+val/corn__gray_leaf_spot/plantwild_045577.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9123632,512,384,True
+val/corn__gray_leaf_spot/plantwild_045582.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9026525,300,200,True
+val/corn__gray_leaf_spot/plantwild_045601.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.90407974,512,280,True
+val/corn__gray_leaf_spot/plantwild_045613.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9251352,512,330,True
+val/corn__gray_leaf_spot/plantwild_045615.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.929692,512,355,True
+val/corn__gray_leaf_spot/plantwild_045623.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9567791,512,324,True
+val/corn__gray_leaf_spot/plantwild_045628.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.909065,400,266,True
+val/corn__gray_leaf_spot/plantwild_045638.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.90551287,500,317,True
+val/corn__gray_leaf_spot/plantwild_045649.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9074615,384,512,True
+val/corn__gray_leaf_spot/plantwild_045652.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.8991968,512,288,True
+val/corn__gray_leaf_spot/plantwild_045656.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.914289,403,302,True
+val/corn__gray_leaf_spot/plantwild_045661.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.91716444,512,269,True
+val/corn__gray_leaf_spot/plantwild_045664.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9252392,512,256,True
+val/corn__gray_leaf_spot/plantwild_045666.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.921264,384,512,True
+val/potato__late_blight/plantwild_045700.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.97755754,270,182,True
+val/potato__late_blight/plantwild_045712.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,apple,0.33616745,340,283,False
+val/potato__late_blight/plantwild_045719.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.66435224,512,370,True
+val/corn__gray_leaf_spot/plantwild_045729.jpg,val,corn,gray_leaf_spot,corn__gray_leaf_spot,plantwild,wild,corn gray leaf spot,corn,0.9204698,480,360,True
+val/potato__late_blight/plantwild_045732.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,apple,0.80914766,512,198,False
+val/potato__late_blight/plantwild_045751.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.84669423,512,341,True
+val/potato__late_blight/plantwild_045755.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.9382071,500,317,True
+val/potato__late_blight/plantwild_045761.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.90654695,492,512,True
+val/potato__late_blight/plantwild_045792.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.75416464,264,177,True
+val/potato__late_blight/plantwild_045795.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.90655124,294,248,True
+val/potato__late_blight/plantwild_045802.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.94963324,512,403,True
+val/potato__late_blight/plantwild_045807.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.96062785,512,361,True
+val/potato__late_blight/plantwild_045811.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.8620402,500,323,True
+val/potato__late_blight/plantwild_045813.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.92970455,512,327,True
+val/potato__late_blight/plantwild_045822.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.93853146,330,214,True
+val/potato__late_blight/plantwild_045830.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.56635296,299,250,True
+val/potato__late_blight/plantwild_045831.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.9273025,500,403,True
+val/potato__late_blight/plantwild_045833.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.7940565,512,269,True
+val/potato__late_blight/plantwild_045835.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.8968623,140,133,True
+val/potato__late_blight/plantwild_045844.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.92732674,512,384,True
+val/potato__late_blight/plantwild_045848.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.89133334,199,186,True
+val/potato__late_blight/plantwild_045872.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.8136048,384,512,True
+val/potato__late_blight/plantwild_045894.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.88664407,512,384,True
+val/potato__late_blight/plantwild_045895.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.91027534,512,352,True
+val/potato__late_blight/plantwild_045901.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,potato,0.9143943,228,190,True
+val/potato__late_blight/plantwild_045906.jpg,val,potato,late_blight,potato__late_blight,plantwild,wild,potato late blight,tomato,0.568795,512,307,False
+val/soybean__healthy/plantwild_045915.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.6114724,512,512,True
+val/soybean__healthy/plantwild_045938.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.9045641,512,324,True
+val/soybean__healthy/plantwild_045940.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.8894634,512,341,True
+val/soybean__healthy/plantwild_045970.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.8536377,512,341,True
+val/soybean__healthy/plantwild_045972.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,potato,0.6846949,512,341,False
+val/soybean__healthy/plantwild_045974.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.58939314,512,372,True
+val/soybean__healthy/plantwild_046008.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,peach,0.63630205,512,272,False
+val/soybean__healthy/plantwild_046016.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.8621194,512,328,True
+val/soybean__healthy/plantwild_046026.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.88597965,512,418,True
+val/soybean__healthy/plantwild_046040.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.95598406,512,384,True
+val/soybean__healthy/plantwild_046041.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.39423472,500,317,True
+val/soybean__healthy/plantwild_046042.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.7316353,512,288,True
+val/soybean__healthy/plantwild_046044.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,blueberry,0.75323623,512,340,False
+val/soybean__healthy/plantwild_046045.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.80593634,475,512,True
+val/soybean__healthy/plantwild_046055.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.6909863,512,341,True
+val/soybean__healthy/plantwild_046068.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.9246977,512,324,True
+val/soybean__healthy/plantwild_046073.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.88908327,512,324,True
+val/soybean__healthy/plantwild_046079.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.8375324,512,269,True
+val/soybean__healthy/plantwild_046086.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,bell_pepper,0.7315999,380,241,False
+val/soybean__healthy/plantwild_046104.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.9370658,452,300,True
+val/soybean__healthy/plantwild_046112.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,blueberry,0.5257748,384,512,False
+val/soybean__healthy/plantwild_046118.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.8322656,384,512,True
+val/peach__healthy/plantwild_046138.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.91043335,512,384,True
+val/soybean__healthy/plantwild_046151.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.90194976,512,339,True
+val/soybean__healthy/plantwild_046154.jpg,val,soybean,healthy,soybean__healthy,plantwild,wild,soybean leaf,soybean,0.37459853,512,340,True
+val/peach__healthy/plantwild_046158.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.8102963,470,469,True
+val/peach__healthy/plantwild_046160.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.9349763,290,218,True
+val/peach__healthy/plantwild_046176.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.6930074,500,375,True
+val/peach__healthy/plantwild_046196.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.6232634,500,375,True
+val/peach__healthy/plantwild_046208.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.86399966,150,113,True
+val/peach__healthy/plantwild_046244.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.93062955,384,512,True
+val/peach__healthy/plantwild_046258.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.93585235,220,165,True
+val/peach__healthy/plantwild_046265.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.9043783,512,275,True
+val/apple__healthy/plantwild_046282.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9034105,512,356,True
+val/apple__healthy/plantwild_046287.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,cherry,0.8005727,512,356,False
+val/apple__healthy/plantwild_046291.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.890791,350,357,True
+val/apple__healthy/plantwild_046294.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.75717103,512,512,True
+val/peach__healthy/plantwild_046299.jpg,val,peach,healthy,peach__healthy,plantwild,wild,peach leaf,peach,0.78877723,375,500,True
+val/apple__healthy/plantwild_046326.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.94155973,512,384,True
+val/apple__healthy/plantwild_046327.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,grape,0.5030535,478,350,False
+val/apple__healthy/plantwild_046346.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.8545996,512,349,True
+val/apple__healthy/plantwild_046354.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.90595335,512,339,True
+val/apple__healthy/plantwild_046358.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.91800565,270,270,True
+val/apple__healthy/plantwild_046374.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.8251473,512,142,True
+val/apple__healthy/plantwild_046376.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.94563127,350,343,True
+val/apple__healthy/plantwild_046384.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9287358,323,300,True
+val/apple__healthy/plantwild_046391.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9042787,512,341,True
+val/apple__healthy/plantwild_046404.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.85057,470,300,True
+val/apple__healthy/plantwild_046437.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.8898113,512,451,True
+val/apple__healthy/plantwild_046446.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9561259,512,512,True
+val/apple__healthy/plantwild_046450.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.95288706,401,512,True
+val/apple__healthy/plantwild_046462.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.93768525,512,341,True
+val/apple__healthy/plantwild_046465.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.81761605,512,432,True
+val/apple__healthy/plantwild_046473.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.8899453,512,338,True
+val/apple__healthy/plantwild_046478.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9253293,512,342,True
+val/apple__healthy/plantwild_046483.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9436581,512,512,True
+val/apple__healthy/plantwild_046514.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.7329251,512,512,True
+val/apple__healthy/plantwild_046518.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9358862,512,472,True
+val/apple__healthy/plantwild_046525.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.92673033,512,342,True
+val/apple__healthy/plantwild_046536.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.6053112,512,384,True
+val/apple__healthy/plantwild_046542.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.8191178,512,342,True
+val/apple__healthy/plantwild_046546.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9367359,425,512,True
+val/apple__healthy/plantwild_046580.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.94181544,512,512,True
+val/apple__healthy/plantwild_046585.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.77486837,512,333,True
+val/apple__healthy/plantwild_046587.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.8808873,341,512,True
+val/apple__healthy/plantwild_046588.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.951721,199,512,True
+val/apple__healthy/plantwild_046597.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.88170785,280,380,True
+val/apple__healthy/plantwild_046604.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.9388115,512,339,True
+val/apple__healthy/plantwild_046608.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,apple,0.90480363,350,350,True
+val/apple__healthy/plantwild_046640.jpg,val,apple,healthy,apple__healthy,plantwild,wild,apple leaf,blueberry,0.3277331,458,512,False
+val/tomato__septoria_leaf_spot/plantdoc_046699.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.9421262,512,289,True
+val/tomato__septoria_leaf_spot/plantdoc_046702.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.8060452,400,276,True
+val/tomato__septoria_leaf_spot/plantdoc_046707.jpg,val,tomato,septoria_leaf_spot,tomato__septoria_leaf_spot,plantdoc,wild,Tomato Septoria leaf spot,tomato,0.5035438,512,225,True

@@ -1,0 +1,8 @@
+yontem,wild_f1,wild_acc,acc,wild_tur_dogru
+ResNet,0.7805,0.787,0.9567,0.9091
+ResNet + tür,0.7953,0.802,0.9542,0.9253
+ConvNeXt,0.7916,0.797,0.9582,0.9128
+ConvNeXt + tür,0.7795,0.812,0.9587,0.9328
+ConvNeXt+ResNet,0.805,0.8082,0.9615,0.9166
+ConvNeXt+ResNet + tür,0.8198,0.8244,0.9598,0.9352
+ConvNeXt+ResNet+arka_plan + tür,0.8188,0.8257,0.9587,0.9365

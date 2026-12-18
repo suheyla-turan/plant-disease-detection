@@ -1,0 +1,12 @@
+﻿mode,deney,en_iyi_epoch,val_wild_f1,val_wild_acc,val_acc
+species,temel,18,0.8913,0.8979,0.9359
+species,clahe,20,0.8861,0.8867,0.9423
+species,guclu_aug,20,0.9067,0.9078,0.9462
+species,res320,18,0.9048,0.9066,0.9152
+species,guclu_aug+res320,20,0.9211,0.9153,0.9384
+disease,guclu_aug+res320,18,0.7805,0.7870,0.9567
+disease,guclu_aug+res320+arka_plan,19,0.7770,0.7858,0.9531
+disease,guclu_aug+res320+convnext,20,0.7916,0.7970,0.9582
+species,hist_esitleme,16,0.8806,0.8867,0.8879
+species,keskinlestirme,20,0.8951,0.8966,0.9417
+disease,guclu_aug+res320+convnext+keskinlestirme,11,0.7934,0.7995,0.9574
